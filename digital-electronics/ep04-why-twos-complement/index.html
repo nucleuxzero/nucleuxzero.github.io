@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2's Complement Explained: Why −5 Is 1011 | Free Notes</title>
+<meta name="description" content="Why computers store negative numbers in 2's complement, not sign-magnitude or 1's complement. Invert and add one, the hidden −8 weight, ranges, and how one adder subtracts. Free notes and practice questions.">
+<link rel="canonical" href="https://nucleuxzero.github.io/digital-electronics/ep04-why-twos-complement/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NucleuX Zero">
+<meta property="og:title" content="2's Complement Explained: Why −5 Is 1011 | Free Notes">
+<meta property="og:description" content="Why computers store negative numbers in 2's complement, not sign-magnitude or 1's complement. Invert and add one, the hidden −8 weight, ranges, and how one adder subtracts.">
+<meta property="og:url" content="https://nucleuxzero.github.io/digital-electronics/ep04-why-twos-complement/">
+<meta property="og:image" content="https://nucleuxzero.github.io/assets/ep04-thumb.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="540">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2's Complement Explained: Why −5 Is 1011 | Free Notes">
+<meta name="twitter:description" content="Why computers store negative numbers in 2's complement, not sign-magnitude or 1's complement. Invert and add one, the hidden −8 weight, ranges, and how one adder subtracts.">
+<meta name="twitter:image" content="https://nucleuxzero.github.io/assets/ep04-thumb.jpg">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "LearningResource",
+ "name": "Why Computers Use 2's Complement (Not 1's)",
+ "headline": "2's Complement Explained: Why −5 Is 1011",
+ "description": "Why computers store negative numbers in 2's complement, not sign-magnitude or 1's complement. Invert and add one, the hidden −8 weight, ranges, and how one adder subtracts.",
+ "url": "https://nucleuxzero.github.io/digital-electronics/ep04-why-twos-complement/", "image": "https://nucleuxzero.github.io/assets/ep04-thumb.jpg", "inLanguage": "en",
+ "learningResourceType": "Lecture notes", "educationalLevel": "Beginner", "isAccessibleForFree": true,
+ "teaches": ["Sign-magnitude representation", "One's complement", "Two's complement", "Signed number range", "Binary subtraction with an adder"],
+ "keywords": "2's complement, two's complement, 1's complement, sign magnitude, signed binary numbers, negative numbers in binary, binary subtraction",
+ "datePublished": "2026-11-28", "dateModified": "2026-11-28",
+ "author": {"@type": "Organization", "name": "NucleuX Zero", "url": "https://www.youtube.com/@nucleux_zero"},
+ "isPartOf": {"@type": "Course", "name": "Digital Electronics (Season 1)", "url": "https://nucleuxzero.github.io/", "provider": {"@type": "Organization", "name": "NucleuX Zero"}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../../" aria-label="NucleuX Zero home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="5.5" fill="none" stroke="var(--cyan)" stroke-width="2"/><ellipse cx="16" cy="16" rx="13" ry="5.5" fill="none" stroke="var(--cyan)" stroke-width="2" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5.5" fill="none" stroke="var(--cyan)" stroke-width="2" transform="rotate(-60 16 16)"/><circle cx="16" cy="16" r="3.2" fill="var(--amber)"/></svg>
+      NucleuX Zero
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#course" aria-current="page">Digital Electronics</a>
+      <a href="#practice">Practice</a>
+      <a href="#glossary">Glossary</a>
+      <a href="../../#about">About</a>
+    </nav>
+    <a class="yt" href="https://www.youtube.com/@nucleux_zero">YouTube</a>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <aside class="rail" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#sign">1 · Where does the minus go?</a></li>
+      <li><a href="#ones">2 · One's complement</a></li>
+      <li><a href="#twos">3 · The odometer trick</a></li>
+      <li><a href="#weight">4 · The hidden −8</a></li>
+      <li><a href="#glossary">Key terms</a></li>
+      <li><a href="#practice">Practice check</a></li>
+    </ol>
+  </aside>
+
+  <main>
+    <div class="crumb">Digital Electronics · Season 1 · Episode 4</div>
+    <h1>Why computers use 2's complement (not 1's)</h1>
+    <p class="lede">A computer never really subtracts. To work out <span class="mono">7 − 5</span> it adds <span class="mono">7</span> and <span class="mono">−5</span>. But binary has no minus sign, only 0s and 1s, so how does it store <span class="mono">−5</span>? These notes walk through the three ideas engineers tried and show why only one of them survived.</p>
+    <div class="meta">
+      <span class="chip">Video 9:15</span><span class="chip">Read 8 min</span><span class="chip">Beginner</span><span class="chip">Exams · GATE · viva</span>
+    </div>
+
+    <a class="video" href="https://www.youtube.com/@nucleux_zero">
+      <img src="../../assets/ep04-thumb.jpg" alt="Episode 4 thumbnail: −5 = 1011, but why?">
+      <div><span class="play">▶ Watch the episode</span><b>Digital Electronics #4</b><span>Animated, 9:15. Watch first, then use these notes to revise.</span></div>
+    </a>
+
+    <div class="tldr">
+      <h2>In 30 seconds</h2>
+      <ul>
+        <li><b>Sign-magnitude</b> (leftmost bit = sign) is easy to read, but it has two zeros and a normal adder gets <span class="mono">5 + (−5)</span> wrong.</li>
+        <li><b>1's complement</b> (flip every bit) still has two zeros and needs an extra <b>end-around carry</b> after every addition.</li>
+        <li><b>2's complement</b> = <b>invert, then add 1</b>. One zero, the normal adder just works, and the leftmost bit is simply worth <b>−8</b> (in 4 bits). So <span class="mono">−5 = 1011 = −8 + 2 + 1</span>.</li>
+      </ul>
+    </div>
+
+    <section id="sign">
+      <h2><span class="n">01</span>Where does the minus sign go?</h2>
+      <p>Think of four light switches. Each switch is one bit: off means 0, on means 1. Four switches give 2 × 2 × 2 × 2 = <b>16 patterns</b>, from <span class="mono">0000</span> to <span class="mono">1111</span>. If you only count up, that is 0 to 15. To get negative numbers too, those same 16 patterns must be shared between plus and minus.</p>
+      <p>The obvious first idea: use the <b>leftmost bit as a sign</b> (0 = plus, 1 = minus) and the other three bits for the size. This is called <b>sign-magnitude</b>. It is exactly how we write numbers on paper.</p>
+      <figure>
+        <svg viewBox="0 0 640 262" role="img" aria-label="Sign-magnitude: +5 is 0101 and −5 is 1101. Adding them with a normal adder gives 0010 = 2, which is wrong"><text x="60.0" y="58.0" font-size="24" text-anchor="middle" fill="var(--cyan)" font-family="Inter, sans-serif" font-weight="700">+5</text><rect x="100.0" y="30.0" width="44" height="50" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="122.0" y="64.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="152.0" y="30.0" width="44" height="50" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="174.0" y="64.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="204.0" y="30.0" width="44" height="50" rx="7" class="st-line" stroke-width="2.5" style="fill:var(--tint)"/><text x="226.0" y="64.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="256.0" y="30.0" width="44" height="50" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="278.0" y="64.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><text x="60.0" y="128.0" font-size="24" text-anchor="middle" fill="var(--red)" font-family="Inter, sans-serif" font-weight="700">−5</text><rect x="100.0" y="100.0" width="44" height="50" rx="7" class="st-red" stroke-width="2.5" style="fill:var(--tint)"/><text x="122.0" y="134.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="152.0" y="100.0" width="44" height="50" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="174.0" y="134.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="204.0" y="100.0" width="44" height="50" rx="7" class="st-line" stroke-width="2.5" style="fill:var(--tint)"/><text x="226.0" y="134.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="256.0" y="100.0" width="44" height="50" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="278.0" y="134.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><text x="124.0" y="178.0" font-size="13" text-anchor="middle" fill="var(--red)" font-family="Inter, sans-serif" font-weight="700">sign</text><path d="M100 160 L148 160" class="st-red" stroke-width="2.5"/><text x="228.0" y="178.0" font-size="13" text-anchor="middle" fill="var(--cyan)" font-family="Inter, sans-serif" font-weight="700">size (magnitude)</text><path d="M152 160 L304 160" class="st-cyan" stroke-width="2.5"/><text x="484.0" y="20.0" font-size="13" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">5 + (−5) with a normal adder</text><rect x="380.0" y="30.0" width="44" height="50" rx="7" class="st-line" stroke-width="2.5" style="fill:var(--tint)"/><text x="402.0" y="64.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="432.0" y="30.0" width="44" height="50" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="454.0" y="64.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="484.0" y="30.0" width="44" height="50" rx="7" class="st-line" stroke-width="2.5" style="fill:var(--tint)"/><text x="506.0" y="64.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="536.0" y="30.0" width="44" height="50" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="558.0" y="64.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><text x="358.0" y="62.0" font-size="22" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">+</text><rect x="380.0" y="90.0" width="44" height="50" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="402.0" y="124.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="432.0" y="90.0" width="44" height="50" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="454.0" y="124.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="484.0" y="90.0" width="44" height="50" rx="7" class="st-line" stroke-width="2.5" style="fill:var(--tint)"/><text x="506.0" y="124.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="536.0" y="90.0" width="44" height="50" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="558.0" y="124.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M340 150 L590 150" class="st-line" stroke-width="3"/><rect x="328.0" y="158.0" width="44" height="50" rx="7" class="st-red" stroke-width="2.5" style="fill:var(--tint)"/><text x="350.0" y="192.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="380.0" y="158.0" width="44" height="50" rx="7" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="402.0" y="192.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="432.0" y="158.0" width="44" height="50" rx="7" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="454.0" y="192.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="484.0" y="158.0" width="44" height="50" rx="7" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="506.0" y="192.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="536.0" y="158.0" width="44" height="50" rx="7" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="558.0" y="192.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M350 214 L350 232" class="st-red" stroke-width="2.5"/><text x="350.0" y="248.0" font-size="13" text-anchor="middle" fill="var(--red)" font-family="Inter, sans-serif" font-weight="700">falls off</text><text x="484.0" y="248.0" font-size="20" text-anchor="middle" fill="var(--red)" font-family="JetBrains Mono, monospace" font-weight="700">= 2   ✗</text></svg>
+        <figcaption>Only the sign bit differs between +5 and −5. But feed them to an ordinary binary adder and the answer is 2.</figcaption>
+      </figure>
+      <p>Two problems show up straight away:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Problem</th><th>Example</th><th>Why it hurts</th></tr></thead>
+        <tbody>
+          <tr><td>Two zeros</td><td class="mono">0000 = +0, 1000 = −0</td><td>One of the 16 patterns is wasted, and hardware has to treat both as equal.</td></tr>
+          <tr><td>Adder gives wrong answers</td><td class="mono">0101 + 1101 = 1 0010 → 2</td><td>You would need separate subtract logic that compares sizes and signs first.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout"><b>Takeaway:</b> a sign bit is easy for humans to read, but a plain adder can't use it.</div>
+    </section>
+
+    <section id="ones">
+      <h2><span class="n">02</span>One's complement: flip every bit</h2>
+      <p>The next idea: to make a number negative, <b>flip every bit</b>, like a photo negative where light becomes dark and dark becomes light. <span class="mono">+5 = 0101</span>, so <span class="mono">−5 = 1010</span>. The leftmost bit still tells you the sign. This is <b>1's complement</b>.</p>
+      <p>Add 5 and −5 again: <span class="mono">0101 + 1010 = 1111</span>, with no carries at all. Flip <span class="mono">1111</span> back and you get <span class="mono">0000</span>, so <span class="mono">1111</span> is <b>−0</b>. Closer, but there are still two zeros.</p>
+      <p>Now try <span class="mono">6 + (−2)</span>, where a carry does fall off the end:</p>
+      <figure>
+        <svg viewBox="0 0 700 284" role="img" aria-label="One's complement: 6 + (−2) = 0110 + 1101 gives 1 0011. Dropping the carry gives 3, which is wrong; adding the carry back at the right gives 0100 = 4"><text x="80.0" y="62.0" font-size="22" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">6</text><rect x="150.0" y="30.0" width="44" height="50" rx="7" class="st-line" stroke-width="2.5" style="fill:var(--tint)"/><text x="172.0" y="64.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="202.0" y="30.0" width="44" height="50" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="224.0" y="64.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="254.0" y="30.0" width="44" height="50" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="276.0" y="64.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="306.0" y="30.0" width="44" height="50" rx="7" class="st-line" stroke-width="2.5" style="fill:var(--tint)"/><text x="328.0" y="64.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><text x="80.0" y="122.0" font-size="22" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">+ (−2)</text><rect x="150.0" y="90.0" width="44" height="50" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="172.0" y="124.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="202.0" y="90.0" width="44" height="50" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="224.0" y="124.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="254.0" y="90.0" width="44" height="50" rx="7" class="st-line" stroke-width="2.5" style="fill:var(--tint)"/><text x="276.0" y="124.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="306.0" y="90.0" width="44" height="50" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="328.0" y="124.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M110 150 L360 150" class="st-line" stroke-width="3"/><rect x="98.0" y="158.0" width="44" height="50" rx="7" class="st-red" stroke-width="2.5" style="fill:var(--tint)"/><text x="120.0" y="192.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="150.0" y="158.0" width="44" height="50" rx="7" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="172.0" y="192.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="202.0" y="158.0" width="44" height="50" rx="7" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="224.0" y="192.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="254.0" y="158.0" width="44" height="50" rx="7" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="276.0" y="192.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="306.0" y="158.0" width="44" height="50" rx="7" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="328.0" y="192.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><text x="396.0" y="190.0" font-size="20" text-anchor="middle" fill="var(--red)" font-family="JetBrains Mono, monospace" font-weight="700">= 3 ✗</text><path d="M120 210 L120 250 L332 250 L332 214" class="st-amber" stroke-width="3"/><path d="M324 226 L332 212 L340 226" class="st-amber" stroke-width="3"/><text x="226.0" y="270.0" font-size="13" text-anchor="middle" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">end-around carry: add it back at the right</text><rect x="480.0" y="158.0" width="44" height="50" rx="7" class="st-green" stroke-width="2.5" style="fill:var(--tint)"/><text x="502.0" y="192.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="532.0" y="158.0" width="44" height="50" rx="7" class="st-green" stroke-width="2.5" style="fill:var(--tint)"/><text x="554.0" y="192.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="584.0" y="158.0" width="44" height="50" rx="7" class="st-green" stroke-width="2.5" style="fill:var(--tint)"/><text x="606.0" y="192.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="636.0" y="158.0" width="44" height="50" rx="7" class="st-green" stroke-width="2.5" style="fill:var(--tint)"/><text x="658.0" y="192.4" font-size="26" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><text x="584.0" y="236.0" font-size="16" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-weight="700">0011 + 1 = 0100 = 4 ✓</text><path d="M446 183 L472 183" class="st-green" stroke-width="3"/></svg>
+        <figcaption>Whenever a carry falls off the end, 1's complement is off by one. Real hardware adds that carry back in.</figcaption>
+      </figure>
+      <p>The fix is the <b>end-around carry</b>: take the carry that fell off and add it back at the rightmost column. It works, but it costs an extra addition every time, and −0 is still there.</p>
+      <div class="callout"><b>Takeaway:</b> 1's complement makes negating easy, but it needs an end-around carry and still has two zeros.</div>
+    </section>
+
+    <section id="twos">
+      <h2><span class="n">03</span>The odometer trick: 2's complement</h2>
+      <p>Picture a tiny 4-bit odometer showing <span class="mono">0000</span>, and drive one step <b>backwards</b>. It rolls to <span class="mono">1111</span>, so <span class="mono">1111</span> must be −1. One more step back gives <span class="mono">1110</span> = −2. Keep going and you reach <span class="mono">1000</span> = −8.</p>
+      <figure>
+        <svg viewBox="0 0 640 460" role="img" aria-label="Two's complement wheel: sixteen 4-bit patterns on a circle; 0000 = 0 at the top, 0001 to 0111 = +1 to +7 down the right, 1111 to 1000 = −1 to −8 down the left"><circle cx="320.0" cy="80.0" r="23" class="st-green" stroke-width="2.5" style="fill:var(--tint)"/><text x="320.0" y="86.0" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">0</text><text x="320.0" y="33.0" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">0000</text><circle cx="377.4" cy="91.4" r="23" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="377.4" y="97.4" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">+1</text><text x="397.3" y="48.4" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">0001</text><circle cx="426.1" cy="123.9" r="23" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="426.1" y="129.9" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">+2</text><text x="462.8" y="92.2" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">0010</text><circle cx="458.6" cy="172.6" r="23" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="458.6" y="178.6" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">+3</text><text x="506.6" y="157.7" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">0011</text><circle cx="470.0" cy="230.0" r="23" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="470.0" y="236.0" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">+4</text><text x="522.0" y="235.0" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">0100</text><circle cx="458.6" cy="287.4" r="23" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="458.6" y="293.4" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">+5</text><text x="506.6" y="312.3" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">0101</text><circle cx="426.1" cy="336.1" r="23" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="426.1" y="342.1" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">+6</text><text x="462.8" y="377.8" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">0110</text><circle cx="377.4" cy="368.6" r="23" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="377.4" y="374.6" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">+7</text><text x="397.3" y="421.6" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">0111</text><circle cx="320.0" cy="380.0" r="23" class="st-red" stroke-width="2.5" style="fill:var(--tint)"/><text x="320.0" y="386.0" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">−8</text><text x="320.0" y="437.0" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">1000</text><circle cx="262.6" cy="368.6" r="23" class="st-red" stroke-width="2.5" style="fill:var(--tint)"/><text x="262.6" y="374.6" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">−7</text><text x="242.7" y="421.6" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">1001</text><circle cx="213.9" cy="336.1" r="23" class="st-red" stroke-width="2.5" style="fill:var(--tint)"/><text x="213.9" y="342.1" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">−6</text><text x="177.2" y="377.8" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">1010</text><circle cx="181.4" cy="287.4" r="23" class="st-red" stroke-width="2.5" style="fill:var(--tint)"/><text x="181.4" y="293.4" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">−5</text><text x="133.4" y="312.3" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">1011</text><circle cx="170.0" cy="230.0" r="23" class="st-red" stroke-width="2.5" style="fill:var(--tint)"/><text x="170.0" y="236.0" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">−4</text><text x="118.0" y="235.0" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">1100</text><circle cx="181.4" cy="172.6" r="23" class="st-red" stroke-width="2.5" style="fill:var(--tint)"/><text x="181.4" y="178.6" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">−3</text><text x="133.4" y="157.7" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">1101</text><circle cx="213.9" cy="123.9" r="23" class="st-red" stroke-width="2.5" style="fill:var(--tint)"/><text x="213.9" y="129.9" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">−2</text><text x="177.2" y="92.2" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">1110</text><circle cx="262.6" cy="91.4" r="23" class="st-red" stroke-width="2.5" style="fill:var(--tint)"/><text x="262.6" y="97.4" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">−1</text><text x="242.7" y="48.4" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-weight="700">1111</text><text x="320.0" y="224.0" font-size="15" text-anchor="middle" fill="var(--green)" font-family="Inter, sans-serif" font-weight="700">one zero</text><text x="320.0" y="246.0" font-size="12" text-anchor="middle" fill="var(--cyan)" font-family="Inter, sans-serif" font-weight="700">+1 … +7 right</text><text x="320.0" y="264.0" font-size="12" text-anchor="middle" fill="var(--red)" font-family="Inter, sans-serif" font-weight="700">−1 … −8 left</text></svg>
+        <figcaption>All 16 patterns on a circle. Moving clockwise adds 1, anticlockwise subtracts 1, and there is only one zero.</figcaption>
+      </figure>
+      <p>Compare the negatives with 1's complement and every one of them has moved up by exactly one:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Value</th><th>Sign-magnitude</th><th>1's complement</th><th>2's complement</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">+5</td><td class="mono">0101</td><td class="mono">0101</td><td class="mono">0101</td></tr>
+          <tr><td class="mono">+0</td><td class="mono">0000</td><td class="mono">0000</td><td class="mono">0000</td></tr>
+          <tr><td class="mono">−0</td><td class="mono">1000</td><td class="mono">1111</td><td>none</td></tr>
+          <tr><td class="mono">−1</td><td class="mono">1001</td><td class="mono">1110</td><td class="mono"><b>1111</b></td></tr>
+          <tr><td class="mono">−5</td><td class="mono">1101</td><td class="mono">1010</td><td class="mono"><b>1011</b></td></tr>
+          <tr><td class="mono">−7</td><td class="mono">1111</td><td class="mono">1000</td><td class="mono"><b>1001</b></td></tr>
+          <tr><td class="mono">−8</td><td>can't</td><td>can't</td><td class="mono"><b>1000</b></td></tr>
+        </tbody>
+      </table></div>
+      <p>That shift by one is where the rule <b>invert, then add 1</b> comes from: flipping gives the 1's complement pattern, and adding 1 jumps over −0. Building −5:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Step</th><th>Bits</th></tr></thead>
+        <tbody>
+          <tr><td>Start with +5</td><td class="mono">0101</td></tr>
+          <tr><td>Invert every bit</td><td class="mono">1010</td></tr>
+          <tr><td>Add 1</td><td class="mono"><b>1011</b> = −5</td></tr>
+        </tbody>
+      </table></div>
+      <p>Check with the plain adder: <span class="mono">0101 + 1011 = 1 0000</span>. Every column makes a carry, the extra 1 falls off, and you are left with exactly <span class="mono">0000</span>. Nothing needs fixing.</p>
+      <div class="callout"><b>Takeaway:</b> 2's complement is invert and add one, it has a single zero, and the normal adder just works.</div>
+    </section>
+
+    <section id="weight">
+      <h2><span class="n">04</span>The hidden −8</h2>
+      <p>Why does it work so neatly? In normal binary the four columns are worth 8, 4, 2 and 1. In 2's complement, <b>the leftmost column is worth −8</b> and everything else stays the same. So you can read any pattern directly, with no flipping:</p>
+      <figure>
+        <svg viewBox="0 0 560 214" role="img" aria-label="Two's complement weights: the left column is worth −8, then 4, 2, 1. 1011 = −8 + 2 + 1 = −5"><text x="167.0" y="34.0" font-size="22" text-anchor="middle" fill="var(--red)" font-family="Inter, sans-serif" font-weight="700">−8</text><rect x="140.0" y="50.0" width="54" height="60" rx="7" class="st-red" stroke-width="2.5" style="fill:var(--tint)"/><text x="167.0" y="90.8" font-size="30" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><text x="247.0" y="34.0" font-size="22" text-anchor="middle" fill="var(--cyan)" font-family="Inter, sans-serif" font-weight="700">4</text><rect x="220.0" y="50.0" width="54" height="60" rx="7" class="st-line" stroke-width="2.5" style="fill:var(--tint)"/><text x="247.0" y="90.8" font-size="30" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><text x="327.0" y="34.0" font-size="22" text-anchor="middle" fill="var(--cyan)" font-family="Inter, sans-serif" font-weight="700">2</text><rect x="300.0" y="50.0" width="54" height="60" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="327.0" y="90.8" font-size="30" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><text x="407.0" y="34.0" font-size="22" text-anchor="middle" fill="var(--cyan)" font-family="Inter, sans-serif" font-weight="700">1</text><rect x="380.0" y="50.0" width="54" height="60" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="407.0" y="90.8" font-size="30" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><text x="80.0" y="88.0" font-size="22" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">−5 =</text><text x="270.0" y="160.0" font-size="22" text-anchor="middle" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-weight="700">−8 + 0 + 2 + 1  =  −5</text><text x="270.0" y="196.0" font-size="14" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">no flipping: just add the weights of the 1s</text></svg>
+        <figcaption>The sign bit is not a label. It is a column with a negative weight.</figcaption>
+      </figure>
+      <p>This also explains the <b>lopsided range</b>. The biggest positive is <span class="mono">0111 = +7</span>; the most negative is <span class="mono">1000 = −8</span>. Four bits hold −8 to +7: eight negatives, zero, and seven positives. With 8 bits the left column is worth −128, so a signed byte (C's <span class="mono">int8_t</span> or <span class="mono">signed char</span>) holds −128 to +127.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Bits</th><th>Leftmost weight</th><th>2's complement range</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">4</td><td class="mono">−8</td><td class="mono">−8 … +7</td></tr>
+          <tr><td class="mono">8</td><td class="mono">−128</td><td class="mono">−128 … +127</td></tr>
+          <tr><td class="mono">16</td><td class="mono">−32768</td><td class="mono">−32768 … +32767</td></tr>
+          <tr><td class="mono">n</td><td class="mono">−2<sup>n−1</sup></td><td class="mono">−2<sup>n−1</sup> … 2<sup>n−1</sup> − 1</td></tr>
+        </tbody>
+      </table></div>
+      <h3>How one adder subtracts</h3>
+      <p>To compute <span class="mono">A − B</span>, the hardware flips B with a row of XOR gates (one input of each XOR is a control line SUB = 1), sets the adder's carry-in to 1, and adds. Flip plus carry-in 1 is exactly "invert and add one", so the adder computes <span class="mono">A + (−B)</span>. We build XOR gates and adders step by step in upcoming episodes.</p>
+      <figure>
+        <svg viewBox="0 0 640 306" role="img" aria-label="Subtractor: B passes through a row of XOR gates with SUB = 1, which flips it; the adder adds A, the flipped B and a carry-in of 1, so 7 − 5 = 0010 = 2"><rect x="20.0" y="30.0" width="38" height="42" rx="7" class="st-line" stroke-width="2.5" style="fill:var(--tint)"/><text x="39.0" y="58.9" font-size="22" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M58 43 L120 43" class="st-line" stroke-width="3"/><path d="M100 59 L120 59" class="st-amber" stroke-width="2.5"/><path d="M120 35 Q134 51 120 67 Q154 67 170 51 Q154 35 120 35 Z" class="st-amber" stroke-width="2.5"/><path d="M112 35 Q126 51 112 67" class="st-amber" stroke-width="2.5"/><path d="M170 51 L200 51" class="st-line" stroke-width="3"/><rect x="200.0" y="30.0" width="38" height="42" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="219.0" y="58.9" font-size="22" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M238 51 L300 51" class="st-line" stroke-width="3"/><rect x="20.0" y="82.0" width="38" height="42" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="39.0" y="110.9" font-size="22" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M58 95 L120 95" class="st-line" stroke-width="3"/><path d="M100 111 L120 111" class="st-amber" stroke-width="2.5"/><path d="M120 87 Q134 103 120 119 Q154 119 170 103 Q154 87 120 87 Z" class="st-amber" stroke-width="2.5"/><path d="M112 87 Q126 103 112 119" class="st-amber" stroke-width="2.5"/><path d="M170 103 L200 103" class="st-line" stroke-width="3"/><rect x="200.0" y="82.0" width="38" height="42" rx="7" class="st-line" stroke-width="2.5" style="fill:var(--tint)"/><text x="219.0" y="110.9" font-size="22" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M238 103 L300 103" class="st-line" stroke-width="3"/><rect x="20.0" y="134.0" width="38" height="42" rx="7" class="st-line" stroke-width="2.5" style="fill:var(--tint)"/><text x="39.0" y="162.9" font-size="22" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M58 147 L120 147" class="st-line" stroke-width="3"/><path d="M100 163 L120 163" class="st-amber" stroke-width="2.5"/><path d="M120 139 Q134 155 120 171 Q154 171 170 155 Q154 139 120 139 Z" class="st-amber" stroke-width="2.5"/><path d="M112 139 Q126 155 112 171" class="st-amber" stroke-width="2.5"/><path d="M170 155 L200 155" class="st-line" stroke-width="3"/><rect x="200.0" y="134.0" width="38" height="42" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="219.0" y="162.9" font-size="22" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M238 155 L300 155" class="st-line" stroke-width="3"/><rect x="20.0" y="186.0" width="38" height="42" rx="7" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="39.0" y="214.9" font-size="22" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M58 199 L120 199" class="st-line" stroke-width="3"/><path d="M100 215 L120 215" class="st-amber" stroke-width="2.5"/><path d="M120 191 Q134 207 120 223 Q154 223 170 207 Q154 191 120 191 Z" class="st-amber" stroke-width="2.5"/><path d="M112 191 Q126 207 112 223" class="st-amber" stroke-width="2.5"/><path d="M170 207 L200 207" class="st-line" stroke-width="3"/><rect x="200.0" y="186.0" width="38" height="42" rx="7" class="st-line" stroke-width="2.5" style="fill:var(--tint)"/><text x="219.0" y="214.9" font-size="22" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M238 207 L300 207" class="st-line" stroke-width="3"/><path d="M100 40 L100 250" class="st-amber" stroke-width="2.5"/><text x="100.0" y="270.0" font-size="13" text-anchor="middle" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">SUB = 1</text><text x="39.0" y="20.0" font-size="13" text-anchor="middle" fill="var(--cyan)" font-family="Inter, sans-serif" font-weight="700">B = 5</text><text x="145.0" y="20.0" font-size="13" text-anchor="middle" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">XOR row</text><text x="219.0" y="20.0" font-size="13" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">flipped</text><rect x="300" y="30" width="120" height="200" rx="12" class="st-amber" stroke-width="3" style="fill:var(--tint)"/><text x="360.0" y="136.0" font-size="18" text-anchor="middle" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">ADDER</text><text x="360.0" y="296.0" font-size="13" text-anchor="middle" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">carry-in = 1</text><path d="M360 280 L360 232" class="st-amber" stroke-width="2.5"/><text x="360.0" y="14.0" font-size="13" text-anchor="middle" fill="var(--cyan)" font-family="JetBrains Mono, monospace" font-weight="700">A = 0111</text><path d="M360 18 L360 30" class="st-cyan" stroke-width="2.5"/><path d="M420 130 L470 130" class="st-line" stroke-width="3"/><text x="560.0" y="120.0" font-size="14" text-anchor="middle" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">A − B</text><text x="560.0" y="146.0" font-size="18" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-weight="700">0010 = 2</text></svg>
+        <figcaption>7 − 5: B = 0101 is flipped to 1010, then 0111 + 1010 + 1 = 1 0010. Drop the carry: 0010 = 2.</figcaption>
+      </figure>
+      <h3>Try it: build a signed byte</h3>
+      <figure>
+        <div class="bytebox">
+          <div class="bits" id="sbits"></div>
+          <div class="readout" id="sval">0</div>
+          <p style="color:var(--muted);font-size:15px;margin:0" id="ssum"></p>
+        </div>
+        <figcaption>Tap the bits. The leftmost one is worth −128; the page adds up the weights and also shows the unsigned reading of the same pattern.</figcaption>
+      </figure>
+      <div class="callout exam"><b>Exam corner: signed number ranges and the shortcut.</b> For n bits: sign-magnitude and 1's complement hold <span class="mono">−(2<sup>n−1</sup> − 1) … +(2<sup>n−1</sup> − 1)</span> (two zeros); 2's complement holds <span class="mono">−2<sup>n−1</sup> … +(2<sup>n−1</sup> − 1)</span> (one zero). Fast 2's complement by hand: copy the bits from the right up to and including the first 1, then invert the rest (<span class="mono">0110 → 1010</span>). To widen a 2's complement number, copy the sign bit to the left (<b>sign extension</b>): <span class="mono">1011 → 1111 1011</span>, both −5.</div>
+    </section>
+
+    <section id="glossary">
+      <h2><span class="n">05</span>Key terms</h2>
+      <dl>
+        <dt>Sign bit / MSB</dt><dd>The leftmost bit. In all three systems it is 1 for negative numbers.</dd>
+        <dt>Sign-magnitude</dt><dd>Sign bit plus the size in the remaining bits. <span class="mono">−5 = 1101</span>.</dd>
+        <dt>1's complement</dt><dd>Negate by flipping every bit. <span class="mono">−5 = 1010</span>.</dd>
+        <dt>2's complement</dt><dd>Negate by flipping every bit, then adding 1. <span class="mono">−5 = 1011</span>.</dd>
+        <dt>Negative zero</dt><dd>A second pattern for zero (1000 in sign-magnitude, 1111 in 1's complement). 2's complement has none.</dd>
+        <dt>End-around carry</dt><dd>In 1's complement addition, the carry out of the MSB is added back to the LSB.</dd>
+        <dt>Range</dt><dd>The smallest to largest value the bits can hold; for 4-bit 2's complement, −8 to +7.</dd>
+        <dt>Signed byte</dt><dd>8 bits in 2's complement, −128 to +127 (<span class="mono">int8_t</span> in C).</dd>
+        <dt>Carry-in</dt><dd>An extra 1 fed into the rightmost column of an adder; used to add the "+1" when subtracting.</dd>
+        <dt>Overflow</dt><dd>A result too big for the bits, like 4-bit <span class="mono">7 + 1 = 1000 = −8</span>. Covered in an upcoming episode.</dd>
+      </dl>
+    </section>
+
+    <section id="practice">
+      <h2><span class="n">06</span>Practice check</h2>
+      <div class="q"><p>1. What is −6 in 4-bit 2's complement?</p>
+        <ol><li class="mono">1110</li><li class="mono">1001</li><li class="mono">1010</li><li class="mono">0110</li></ol>
+        <details><summary>Show answer</summary><b>C, 1010.</b> 6 = 0110, invert to 1001, add 1 to get 1010. A is sign-magnitude and B is only 1's complement.</details></div>
+      <div class="q"><p>2. In 4-bit 2's complement, what is 7 + 1?</p>
+        <ol><li>8</li><li>−8</li><li>0</li><li>The computer shows an error</li></ol>
+        <details><summary>Show answer</summary><b>B, −8.</b> 0111 + 1 = 1000, which is −8 in 2's complement. The odometer rolled over: this is overflow.</details></div>
+      <div class="q"><p>3. In 4-bit 2's complement, what do you get when you negate −8?</p>
+        <ol><li>+8</li><li>−8</li><li>0</li><li>−7</li></ol>
+        <details><summary>Show answer</summary><b>B, −8.</b> 1000 inverted is 0111, plus 1 is 1000 again. +8 does not fit in 4 bits.</details></div>
+      <div class="q"><p>Viva: Why does 2's complement have one more negative number than positive numbers?</p>
+        <details><summary>Show answer</summary>There are 2<sup>n</sup> patterns and only one of them is zero. Zero takes a pattern that starts with 0, leaving 2<sup>n−1</sup> − 1 positives and 2<sup>n−1</sup> negatives. For 4 bits: 7 positives, 8 negatives.</details></div>
+      <div class="q"><p>Viva: How does a processor subtract using only an adder?</p>
+        <details><summary>Show answer</summary>A − B = A + (B inverted) + 1. XOR gates controlled by a SUB signal invert B, and SUB also drives the adder's carry-in to 1. So the same adder does both addition (SUB = 0) and subtraction (SUB = 1).</details></div>
+    </section>
+
+    <div class="next">
+      <div><small>Next · Episode 5</small><b>Gray code: one bit at a time</b><span style="color:var(--muted)">From 7 to 8, all four bits flip at once. Gray code changes just one.</span></div>
+      <a class="btn" href="https://www.youtube.com/@nucleux_zero">Subscribe for it</a>
+    </div>
+  </main>
+</div>
+
+<footer><div><span>© NucleuX Zero · Free notes, because knowledge should not have a price.</span><a href="https://www.youtube.com/@nucleux_zero">youtube.com/@nucleux_zero</a></div></footer>
+
+<script>
+(function () {
+  var box = document.getElementById("sbits"), val = document.getElementById("sval"), sum = document.getElementById("ssum");
+  var W = [-128, 64, 32, 16, 8, 4, 2, 1], bits = [1, 1, 1, 1, 1, 0, 1, 1], btns = [];
+  W.forEach(function (w, i) {
+    if (i === 4) { var g = document.createElement("span"); g.className = "gap"; box.appendChild(g); }
+    var b = document.createElement("button"); b.type = "button"; b.className = "bit"; b.title = "weight " + w;
+    b.addEventListener("click", function () { bits[i] ^= 1; upd(); }); box.appendChild(b); btns.push(b);
+  });
+  function upd() {
+    var s = 0, u = 0, parts = [];
+    bits.forEach(function (x, i) {
+      btns[i].textContent = x; btns[i].setAttribute("aria-pressed", x ? "true" : "false");
+      if (i === 0) btns[i].style.borderColor = x ? "var(--red)" : "";
+      if (x) { s += W[i]; u += Math.abs(W[i]); parts.push(String(W[i]).replace("-", "−")); }
+    });
+    val.textContent = String(s).replace("-", "−");
+    sum.textContent = (parts.length ? parts.join(" + ").replace(/\+ −/g, "− ") : "no bits set") + "  =  " + String(s).replace("-", "−") + "   ·   same pattern read unsigned: " + u;
+  }
+  upd();
+})();
+</script>
+</body>
+</html>
