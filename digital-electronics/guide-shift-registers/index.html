@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift Registers Explained: SISO, SIPO, PISO, PIPO | Free Notes</title>
+<meta name="description" content="Shift register notes: SISO, SIPO, PISO, PIPO and the universal shift register as one circuit, with tick counts, SPI, the 74HC194 and practice questions.">
+<link rel="canonical" href="https://nucleuxzero.github.io/digital-electronics/guide-shift-registers/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NucleuX Zero">
+<meta property="og:title" content="Shift Registers Explained: SISO, SIPO, PISO, PIPO | Free Notes">
+<meta property="og:description" content="Shift register notes: SISO, SIPO, PISO, PIPO and the universal shift register as one circuit, with tick counts, SPI, the 74HC194 and practice questions.">
+<meta property="og:url" content="https://nucleuxzero.github.io/digital-electronics/guide-shift-registers/">
+<meta property="og:image" content="https://nucleuxzero.github.io/assets/guide01-thumb.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="540">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shift Registers Explained: SISO, SIPO, PISO, PIPO | Free Notes">
+<meta name="twitter:description" content="Shift register notes: SISO, SIPO, PISO, PIPO and the universal shift register as one circuit, with tick counts, SPI, the 74HC194 and practice questions.">
+<meta name="twitter:image" content="https://nucleuxzero.github.io/assets/guide01-thumb.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Shift Registers: Complete Guide",
+ "headline": "Shift Registers Explained: SISO, SIPO, PISO, PIPO and Universal",
+ "description": "Shift register notes: SISO, SIPO, PISO, PIPO and the universal shift register as one circuit, with tick counts, SPI, the 74HC194 and practice questions.",
+ "url": "https://nucleuxzero.github.io/digital-electronics/guide-shift-registers/",
+ "image": "https://nucleuxzero.github.io/assets/guide01-thumb.jpg",
+ "inLanguage": "en",
+ "learningResourceType": "Lecture notes",
+ "educationalLevel": "Beginner",
+ "isAccessibleForFree": true,
+ "teaches": [
+  "Shift registers",
+  "SISO",
+  "SIPO",
+  "PISO",
+  "PIPO",
+  "Universal shift register",
+  "SPI",
+  "Scan chains"
+ ],
+ "keywords": "shift register, shift registers in digital electronics, siso, sipo, piso, pipo, universal shift register, 74hc194, spi",
+ "datePublished": "2026-12-22",
+ "dateModified": "2026-12-22",
+ "author": {
+  "@type": "Organization",
+  "name": "NucleuX Zero",
+  "url": "https://www.youtube.com/@nucleux_zero"
+ },
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Digital Electronics (Season 1)",
+  "url": "https://nucleuxzero.github.io/",
+  "provider": {
+   "@type": "Organization",
+   "name": "NucleuX Zero"
+  }
+ }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../../" aria-label="NucleuX Zero home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="5.5" fill="none" stroke="var(--cyan)" stroke-width="2"/><ellipse cx="16" cy="16" rx="13" ry="5.5" fill="none" stroke="var(--cyan)" stroke-width="2" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5.5" fill="none" stroke="var(--cyan)" stroke-width="2" transform="rotate(-60 16 16)"/><circle cx="16" cy="16" r="3.2" fill="var(--amber)"/></svg>
+      NucleuX Zero
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#course" aria-current="page">Digital Electronics</a>
+      <a href="#practice">Practice</a>
+      <a href="#glossary">Glossary</a>
+      <a href="../../#about">About</a>
+    </nav>
+    <a class="yt" href="https://www.youtube.com/@nucleux_zero">YouTube</a>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <aside class="rail" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#idea">1 · One box, then four</a></li>
+      <li><a href="#siso">2 · SISO</a></li>
+      <li><a href="#sipo">3 · SIPO</a></li>
+      <li><a href="#piso">4 · PISO</a></li>
+      <li><a href="#spi">5 · SPI</a></li>
+      <li><a href="#table">6 · PIPO + the table</a></li>
+      <li><a href="#universal">7 · Universal register</a></li>
+      <li><a href="#real">8 · 74HC194 + scan chains</a></li>
+      <li><a href="#glossary">Key terms</a></li>
+      <li><a href="#practice">Practice check</a></li>
+    </ol>
+  </aside>
+
+  <main>
+    <div class="crumb">Digital Electronics · Complete guide</div>
+    <h1>Shift registers: four diagrams, one circuit</h1>
+    <p class="lede">SISO, SIPO, PISO and PIPO look like four things to memorise. They are the same row of flip-flops. The only thing that changes is how the bits get in and how they get out. These notes build that one circuit and turn it into all four types, then into the universal shift register.</p>
+    <div class="meta">
+      <span class="chip">Video 17:11</span><span class="chip">Read 9 min</span><span class="chip">Beginner</span><span class="chip">Exams · interviews · viva</span>
+    </div>
+
+    <a class="video" href="https://www.youtube.com/@nucleux_zero">
+      <img src="../../assets/guide01-thumb.jpg" alt="Guide thumbnail: Shift registers, 4 types = 1 circuit">
+      <div><span class="play">▶ Watch the guide</span><b>Shift Registers: Complete Guide</b><span>Animated, 17:11. On the channel from 27 December. Use these notes to revise.</span></div>
+    </a>
+
+    <div class="tldr">
+      <h2>In 30 seconds</h2>
+      <ul>
+        <li>A shift register is a row of flip-flops on one clock. On each tick every box copies its neighbour: <b>one tick, one step</b>.</li>
+        <li>Serial in costs <b>N</b> ticks, parallel in costs <b>1</b>. Serial out costs <b>N − 1</b> more, parallel out costs <b>0</b>. That is the whole table.</li>
+        <li>Put a 4-to-1 mux in front of each box and two select wires choose hold, shift right, shift left or load: the <b>universal shift register</b>.</li>
+      </ul>
+    </div>
+
+    <section id="idea">
+      <h2><span class="n">01</span>One box, then four</h2>
+      <p>A D flip-flop is a box that remembers one bit. On each clock tick it copies whatever is at its input, then holds it until the next tick. Put four in a row on the same clock, wire each output to the next input, and you have a shift register: a <b>register</b> because it stores, <b>shift</b> because the pattern moves.</p>
+      <figure>
+        <svg viewBox="0 0 640 230" role="img" aria-label="Four flip-flops in a row sharing one clock. On a tick, each box copies its left neighbour, so 1000 becomes 0100"><text x="70" y="62" font-size="15" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">before</text><rect x="150" y="30" width="50" height="50" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="175.0" y="64.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="230" y="30" width="50" height="50" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="255.0" y="64.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M202 55L218.0 55.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M227 55L218.0 60.0L218.0 50.0Z" style="fill:var(--muted)"/><rect x="310" y="30" width="50" height="50" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="335.0" y="64.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M282 55L298.0 55.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M307 55L298.0 60.0L298.0 50.0Z" style="fill:var(--muted)"/><rect x="390" y="30" width="50" height="50" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="415.0" y="64.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M362 55L378.0 55.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M387 55L378.0 60.0L378.0 50.0Z" style="fill:var(--muted)"/><path d="M114 55L138.0 55.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M147 55L138.0 60.0L138.0 50.0Z" style="fill:var(--green)"/><text x="70" y="162" font-size="15" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">after 1 tick</text><rect x="150" y="130" width="50" height="50" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="175.0" y="164.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="230" y="130" width="50" height="50" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="255.0" y="164.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M202 155L218.0 155.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M227 155L218.0 160.0L218.0 150.0Z" style="fill:var(--muted)"/><rect x="310" y="130" width="50" height="50" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="335.0" y="164.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M282 155L298.0 155.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M307 155L298.0 160.0L298.0 150.0Z" style="fill:var(--muted)"/><rect x="390" y="130" width="50" height="50" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="415.0" y="164.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M362 155L378.0 155.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M387 155L378.0 160.0L378.0 150.0Z" style="fill:var(--muted)"/><path d="M114 155L138.0 155.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M147 155L138.0 160.0L138.0 150.0Z" style="fill:var(--green)"/><text x="540" y="62" font-size="15" text-anchor="middle" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">1 is in box 1</text><text x="540" y="162" font-size="15" text-anchor="middle" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">1 is in box 2</text><text x="300" y="215" font-size="14" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">(a 0 entered on the left)</text></svg>
+        <figcaption>Every box copies its left neighbour at the same instant, so the pattern moves one step right.</figcaption>
+      </figure>
+      <p><b>Why doesn't the new bit race through all four boxes in one tick?</b> Every flip-flop samples its input at the clock edge, before any output has had time to change. So each box copies its neighbour's <i>old</i> value. It works like a queue stepping forward on one clap: everybody moves, and nobody jumps two places.</p>
+      <div class="callout"><b>Takeaway:</b> one tick, one step.</div>
+    </section>
+
+    <section id="siso">
+      <h2><span class="n">02</span>SISO: serial in, serial out</h2>
+      <p>One wire in, one wire out, and the middle is hidden. Send <span class="mono">1, 0, 1, 1</span>:</p>
+      <figure>
+        <svg viewBox="0 0 640 370" role="img" aria-label="Loading 1, 0, 1, 1 into a SISO register: after four ticks the boxes read 1101 from left to right"><text x="70" y="58" font-size="15" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">tick 1</text><text x="140" y="58" font-size="18" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="210" y="27" width="46" height="46" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="233.0" y="58.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="284" y="27" width="46" height="46" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="307.0" y="58.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M258 50L272.0 50.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M281 50L272.0 55.0L272.0 45.0Z" style="fill:var(--muted)"/><rect x="358" y="27" width="46" height="46" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="381.0" y="58.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M332 50L346.0 50.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M355 50L346.0 55.0L346.0 45.0Z" style="fill:var(--muted)"/><rect x="432" y="27" width="46" height="46" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="455.0" y="58.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M406 50L420.0 50.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M429 50L420.0 55.0L420.0 45.0Z" style="fill:var(--muted)"/><path d="M174 50L198.0 50.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M207 50L198.0 55.0L198.0 45.0Z" style="fill:var(--green)"/><text x="70" y="130" font-size="15" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">tick 2</text><text x="140" y="130" font-size="18" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="210" y="99" width="46" height="46" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="233.0" y="130.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="284" y="99" width="46" height="46" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="307.0" y="130.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M258 122L272.0 122.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M281 122L272.0 127.0L272.0 117.0Z" style="fill:var(--muted)"/><rect x="358" y="99" width="46" height="46" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="381.0" y="130.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M332 122L346.0 122.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M355 122L346.0 127.0L346.0 117.0Z" style="fill:var(--muted)"/><rect x="432" y="99" width="46" height="46" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="455.0" y="130.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M406 122L420.0 122.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M429 122L420.0 127.0L420.0 117.0Z" style="fill:var(--muted)"/><path d="M174 122L198.0 122.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M207 122L198.0 127.0L198.0 117.0Z" style="fill:var(--green)"/><text x="70" y="202" font-size="15" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">tick 3</text><text x="140" y="202" font-size="18" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="210" y="171" width="46" height="46" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="233.0" y="202.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="284" y="171" width="46" height="46" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="307.0" y="202.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M258 194L272.0 194.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M281 194L272.0 199.0L272.0 189.0Z" style="fill:var(--muted)"/><rect x="358" y="171" width="46" height="46" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="381.0" y="202.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M332 194L346.0 194.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M355 194L346.0 199.0L346.0 189.0Z" style="fill:var(--muted)"/><rect x="432" y="171" width="46" height="46" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="455.0" y="202.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M406 194L420.0 194.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M429 194L420.0 199.0L420.0 189.0Z" style="fill:var(--muted)"/><path d="M174 194L198.0 194.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M207 194L198.0 199.0L198.0 189.0Z" style="fill:var(--green)"/><text x="70" y="274" font-size="15" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">tick 4</text><text x="140" y="274" font-size="18" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="210" y="243" width="46" height="46" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="233.0" y="274.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="284" y="243" width="46" height="46" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="307.0" y="274.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M258 266L272.0 266.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M281 266L272.0 271.0L272.0 261.0Z" style="fill:var(--muted)"/><rect x="358" y="243" width="46" height="46" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="381.0" y="274.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M332 266L346.0 266.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M355 266L346.0 271.0L346.0 261.0Z" style="fill:var(--muted)"/><rect x="432" y="243" width="46" height="46" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="455.0" y="274.28" font-size="23.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M406 266L420.0 266.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M429 266L420.0 271.0L420.0 261.0Z" style="fill:var(--muted)"/><path d="M174 266L198.0 266.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M207 266L198.0 271.0L198.0 261.0Z" style="fill:var(--green)"/><path d="M481 266L505.0 266.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M514 266L505.0 271.0L505.0 261.0Z" style="fill:var(--green)"/><text x="400" y="350" font-size="15" text-anchor="middle" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">the first bit sent is in the last box</text></svg>
+        <figcaption>Send 1, 0, 1, 1. After four ticks the boxes read 1101: first in is simply furthest along.</figcaption>
+      </figure>
+      <p>Loading took 4 ticks. Reading takes only <b>3</b> more, because the first bit is already waiting at the output. For N bits: N ticks to load, N − 1 to read, <span class="mono">2N − 1</span> in total.</p>
+      <p>What is it good for? <b>Delay.</b> The same bits come out in the same order, just later, which lets a chip line up two signals that arrive at different times.</p>
+      <div class="callout"><b>Takeaway:</b> first in is furthest along, and the first bit is free to read.</div>
+    </section>
+
+    <section id="sipo">
+      <h2><span class="n">03</span>SIPO: serial in, parallel out</h2>
+      <p>Take the same circuit and bring out a wire from every box:</p>
+      <figure>
+        <svg viewBox="0 0 640 170" role="img" aria-label="SIPO: one serial input, and an output wire from every box"><rect x="170" y="40" width="50" height="50" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="195.0" y="74.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M195 93L195.0 111.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M195 120L190.0 111.0L200.0 111.0Z" style="fill:var(--green)"/><rect x="250" y="40" width="50" height="50" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="275.0" y="74.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M222 65L238.0 65.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M247 65L238.0 70.0L238.0 60.0Z" style="fill:var(--muted)"/><path d="M275 93L275.0 111.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M275 120L270.0 111.0L280.0 111.0Z" style="fill:var(--green)"/><rect x="330" y="40" width="50" height="50" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="355.0" y="74.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M302 65L318.0 65.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M327 65L318.0 70.0L318.0 60.0Z" style="fill:var(--muted)"/><path d="M355 93L355.0 111.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M355 120L350.0 111.0L360.0 111.0Z" style="fill:var(--green)"/><rect x="410" y="40" width="50" height="50" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="435.0" y="74.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M382 65L398.0 65.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M407 65L398.0 70.0L398.0 60.0Z" style="fill:var(--muted)"/><path d="M435 93L435.0 111.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M435 120L430.0 111.0L440.0 111.0Z" style="fill:var(--green)"/><path d="M134 65L158.0 65.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M167 65L158.0 70.0L158.0 60.0Z" style="fill:var(--green)"/><text x="105" y="70" font-size="15" text-anchor="middle" fill="var(--green)" font-family="Inter, sans-serif" font-weight="700">serial in</text><text x="315" y="150" font-size="15" text-anchor="middle" fill="var(--green)" font-family="Inter, sans-serif" font-weight="700">all four bits, readable together</text></svg>
+        <figcaption>Nothing changed inside. Every box just got its own output wire.</figcaption>
+      </figure>
+      <p>After N ticks the whole number is ready and needs <b>zero</b> extra ticks to read. With a 100 MHz clock (10 ns per tick), four bits take 40 ns.</p>
+      <p><b>One warning:</b> while bits are still arriving, the outputs show a half-finished number. After tick 2 you have two new bits and two old ones, so the reader must wait for tick N. Many real chips add a second set of flip-flops (a latch) to hide the half-finished value.</p>
+      <p>This is the usual way to drive many outputs, such as eight LEDs, from only a few pins.</p>
+      <div class="callout"><b>Takeaway:</b> one wire comes in, a whole number comes out.</div>
+    </section>
+
+    <section id="piso">
+      <h2><span class="n">04</span>PISO: parallel in, serial out</h2>
+      <p>Now the reverse: eight buttons, but only three free pins. The bits arrive together and must leave one at a time. Each box has a single input, and two things want it: the button and the left neighbour. A 2-to-1 <b>multiplexer</b> in front of each box picks one.</p>
+      <figure>
+        <svg viewBox="0 0 650 210" role="img" aria-label="PISO: a two-input multiplexer in front of each flip-flop chooses between the button and the left neighbour"><path d="M64 80L90 92V138L64 150Z" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><path d="M90 115L97.0 115.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M106 115L97.0 120.0L97.0 110.0Z" style="fill:var(--muted)"/><rect x="110" y="90" width="50" height="50" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="135.0" y="124.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><text x="50" y="28" font-size="18" text-anchor="middle" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M50 36V96H62" class="st-amber" stroke-width="2.5"/><path d="M214 80L240 92V138L214 150Z" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><path d="M240 115L247.0 115.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M256 115L247.0 120.0L247.0 110.0Z" style="fill:var(--muted)"/><rect x="260" y="90" width="50" height="50" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="285.0" y="124.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><text x="200" y="28" font-size="18" text-anchor="middle" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M200 36V96H212" class="st-amber" stroke-width="2.5"/><path d="M162 115H176V134H212" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M364 80L390 92V138L364 150Z" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><path d="M390 115L397.0 115.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M406 115L397.0 120.0L397.0 110.0Z" style="fill:var(--muted)"/><rect x="410" y="90" width="50" height="50" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="435.0" y="124.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><text x="350" y="28" font-size="18" text-anchor="middle" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M350 36V96H362" class="st-amber" stroke-width="2.5"/><path d="M312 115H326V134H362" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M514 80L540 92V138L514 150Z" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><path d="M540 115L547.0 115.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M556 115L547.0 120.0L547.0 110.0Z" style="fill:var(--muted)"/><rect x="560" y="90" width="50" height="50" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="585.0" y="124.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><text x="500" y="28" font-size="18" text-anchor="middle" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M500 36V96H512" class="st-amber" stroke-width="2.5"/><path d="M462 115H476V134H512" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M612 115L629.0 115.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M638 115L629.0 120.0L629.0 110.0Z" style="fill:var(--green)"/><text x="330" y="195" font-size="15" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">LOAD = 1: take the button (amber).  LOAD = 0: take the left neighbour (grey).</text></svg>
+        <figcaption>The scary gates are one small switch per box. (Box 1 has no left neighbour, so its shift input is the serial input or 0.)</figcaption>
+      </figure>
+      <p>With <span class="mono">LOAD = 1</span> one tick loads all the bits. With <span class="mono">LOAD = 0</span> the circuit is an ordinary shift register, and N − 1 more ticks bring out the rest. Total: <span class="mono">N</span> ticks. If LOAD gets stuck at 1, the bits never move and the output keeps repeating the last button.</p>
+      <div class="callout"><b>Takeaway:</b> the extra gates are just switches: load, or shift.</div>
+    </section>
+
+    <section id="spi">
+      <h2><span class="n">05</span>SPI: the two circuits as a pair</h2>
+      <p>Connect a PISO to a SIPO, give both the same clock, and two chips can talk. That is the core of <b>SPI</b> (Serial Peripheral Interface), a common choice for fast communication between chips on the same board.</p>
+      <figure>
+        <svg viewBox="0 0 660 190" role="img" aria-label="SPI: a PISO register in the processor feeds a SIPO register in the sensor over one data wire, with a shared clock"><rect x="10" y="20" width="270" height="120" rx="14" class="st-amber" stroke-width="2.5"/><rect x="380" y="20" width="270" height="120" rx="14" class="st-green" stroke-width="2.5"/><text x="145" y="45" font-size="15" text-anchor="middle" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">processor · PISO</text><text x="515" y="45" font-size="15" text-anchor="middle" fill="var(--green)" font-family="Inter, sans-serif" font-weight="700">sensor · SIPO</text><rect x="28" y="72" width="26" height="26" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="41.0" y="89.68" font-size="13.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="59" y="72" width="26" height="26" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="72.0" y="89.68" font-size="13.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="90" y="72" width="26" height="26" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="103.0" y="89.68" font-size="13.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="121" y="72" width="26" height="26" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="134.0" y="89.68" font-size="13.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="152" y="72" width="26" height="26" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="165.0" y="89.68" font-size="13.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="183" y="72" width="26" height="26" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="196.0" y="89.68" font-size="13.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="214" y="72" width="26" height="26" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="227.0" y="89.68" font-size="13.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="245" y="72" width="26" height="26" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="258.0" y="89.68" font-size="13.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><rect x="398" y="72" width="26" height="26" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><rect x="429" y="72" width="26" height="26" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><rect x="460" y="72" width="26" height="26" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><rect x="491" y="72" width="26" height="26" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><rect x="522" y="72" width="26" height="26" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><rect x="553" y="72" width="26" height="26" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><rect x="584" y="72" width="26" height="26" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><rect x="615" y="72" width="26" height="26" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><path d="M274 85L383.0 85.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M392 85L383.0 90.0L383.0 80.0Z" style="fill:var(--green)"/><text x="333" y="76" font-size="13" text-anchor="middle" fill="var(--green)" font-family="Inter, sans-serif" font-weight="700">data</text><path d="M280 122H380" style="stroke:var(--cyan)" stroke-width="2.5" stroke-dasharray="5 4"/><text x="330" y="114" font-size="13" text-anchor="middle" fill="var(--cyan)" font-family="Inter, sans-serif" font-weight="700">clock</text><text x="330" y="175" font-size="15" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">8 ticks later, the whole byte has moved across</text></svg>
+        <figcaption>One side packs the byte onto a wire, the other unpacks it, and both step on the same clock.</figcaption>
+      </figure>
+      <p>While the sender's register empties from one end, new bits can enter at the other, so both chips send a byte during the same eight ticks. That is called <b>full duplex</b>. A typical SPI link uses a clock, one data wire in each direction and a select wire for each device.</p>
+      <p>Why not eight data wires and one tick? You could, but each wire costs a pin on both chips and space on the board. With a fast clock, eight ticks is a small price.</p>
+      <div class="callout"><b>Takeaway:</b> PISO on one side, SIPO on the other, one shared clock.</div>
+    </section>
+
+    <section id="table">
+      <h2><span class="n">06</span>PIPO, and the table you never memorise</h2>
+      <figure>
+        <svg viewBox="0 0 640 170" role="img" aria-label="PIPO: four boxes with their own inputs and outputs and no connection between them"><rect x="170" y="58" width="50" height="50" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="195.0" y="92.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M195 28L195.0 46.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M195 55L190.0 46.0L200.0 46.0Z" style="fill:var(--green)"/><path d="M195 111L195.0 129.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M195 138L190.0 129.0L200.0 129.0Z" style="fill:var(--green)"/><rect x="250" y="58" width="50" height="50" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="275.0" y="92.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M275 28L275.0 46.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M275 55L270.0 46.0L280.0 46.0Z" style="fill:var(--green)"/><path d="M275 111L275.0 129.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M275 138L270.0 129.0L280.0 129.0Z" style="fill:var(--green)"/><rect x="330" y="58" width="50" height="50" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="355.0" y="92.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M355 28L355.0 46.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M355 55L350.0 46.0L360.0 46.0Z" style="fill:var(--green)"/><path d="M355 111L355.0 129.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M355 138L350.0 129.0L360.0 129.0Z" style="fill:var(--green)"/><rect x="410" y="58" width="50" height="50" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="435.0" y="92.0" font-size="25.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M435 28L435.0 46.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M435 55L430.0 46.0L440.0 46.0Z" style="fill:var(--green)"/><path d="M435 111L435.0 129.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M435 138L430.0 129.0L440.0 129.0Z" style="fill:var(--green)"/><text x="315" y="160" font-size="15" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">no links between the boxes: nothing shifts</text></svg>
+        <figcaption>PIPO is the plain register: load on one tick, hold until the next.</figcaption>
+      </figure>
+      <p>Each box copies its own input and holds it. No bit shifts at all, but it completes the pattern: two ways in × two ways out = four types.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Type</th><th>Ticks to load</th><th>Extra ticks to read</th><th>Total</th><th>4 bits</th></tr></thead>
+        <tbody><tr><td><b>SISO</b></td><td class=mono>N</td><td class=mono>N − 1</td><td class=mono>2N − 1</td><td class=mono>7</td></tr><tr><td><b>SIPO</b></td><td class=mono>N</td><td class=mono>0</td><td class=mono>N</td><td class=mono>4</td></tr><tr><td><b>PISO</b></td><td class=mono>1</td><td class=mono>N − 1</td><td class=mono>N</td><td class=mono>4</td></tr><tr><td><b>PIPO</b></td><td class=mono>1</td><td class=mono>0</td><td class=mono>1</td><td class=mono>1</td></tr></tbody>
+      </table></div>
+      <p>Bits go <b>in</b> one at a time? Loading takes N. Together? 1. Bits come <b>out</b> one at a time? N − 1 more. Together? 0. If you forget the table, draw four boxes and count.</p>
+      <div class="callout"><b>Takeaway:</b> serial costs ticks, parallel costs wires.</div>
+    </section>
+
+    <section id="universal">
+      <h2><span class="n">07</span>The universal shift register</h2>
+      <p>In PISO the switch had two choices. Give it four and one circuit can do every job. Ask one box: who could you copy on the next tick?</p>
+      <figure>
+        <svg viewBox="0 0 520 270" role="img" aria-label="Universal shift register: a four-to-one multiplexer in front of each box chooses itself, left neighbour, right neighbour or new data"><path d="M300 30L326 42V208L300 220Z" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><path d="M328 125L363.0 125.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M372 125L363.0 130.0L363.0 120.0Z" style="fill:var(--muted)"/><rect x="378" y="100" width="50" height="50" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="403" y="130" font-size="15" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">box</text><path d="M262 58L289.0 58.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M298 58L289.0 63.0L289.0 53.0Z" style="fill:var(--muted)"/><text x="252" y="63" font-size="15" text-anchor="end" fill="var(--cyan)" font-family="Inter, sans-serif" font-weight="700">itself (hold)</text><text x="312" y="63" font-size="11" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">00</text><path d="M262 102L289.0 102.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M298 102L289.0 107.0L289.0 97.0Z" style="fill:var(--muted)"/><text x="252" y="107" font-size="15" text-anchor="end" fill="var(--green)" font-family="Inter, sans-serif" font-weight="700">left neighbour (shift right)</text><text x="312" y="107" font-size="11" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">01</text><path d="M262 146L289.0 146.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M298 146L289.0 151.0L289.0 141.0Z" style="fill:var(--muted)"/><text x="252" y="151" font-size="15" text-anchor="end" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">right neighbour (shift left)</text><text x="312" y="151" font-size="11" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">10</text><path d="M262 190L289.0 190.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M298 190L289.0 195.0L289.0 185.0Z" style="fill:var(--muted)"/><text x="252" y="195" font-size="15" text-anchor="end" fill="var(--red)" font-family="Inter, sans-serif" font-weight="700">new data (load)</text><text x="312" y="195" font-size="11" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">11</text><path d="M313 214V240" class="st-cyan" stroke-width="2.5"/><text x="313" y="258" font-size="14" text-anchor="middle" fill="var(--cyan)" font-family="Inter, sans-serif" font-weight="700">S1 S0</text></svg>
+        <figcaption>One of the four identical slices. All four muxes share S1 and S0.</figcaption>
+      </figure>
+      <div class="tbl"><table>
+        <thead><tr><th>S1 S0</th><th>Each box copies</th><th>Result</th></tr></thead>
+        <tbody><tr><td><b>00</b></td><td class=mono>itself</td><td class=mono>hold</td></tr><tr><td><b>01</b></td><td class=mono>left neighbour</td><td class=mono>shift right</td></tr><tr><td><b>10</b></td><td class=mono>right neighbour</td><td class=mono>shift left</td></tr><tr><td><b>11</b></td><td class=mono>data input</td><td class=mono>load</td></tr></tbody>
+      </table></div>
+      <h3>Try it: drive the register</h3>
+      <figure>
+        <div class="bytebox">
+          <p style="color:var(--muted);font-size:15px;margin:0">Data inputs (tap to change)</p>
+          <div class="bits" id="ud"></div>
+          <p style="color:var(--muted);font-size:15px;margin:8px 0 0">Register</p>
+          <div class="bits" id="uq"></div>
+          <div class="readout" id="uv">0</div>
+          <p style="margin:0;display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn" data-s="3">11 load</button><button type="button" class="btn" data-s="1">01 shift right</button><button type="button" class="btn" data-s="2">10 shift left</button><button type="button" class="btn" data-s="0">00 hold</button></p>
+          <p style="color:var(--muted);font-size:15px;margin:8px 0 0" id="um" aria-live="polite">Each button is one clock tick. Zeros enter from the side.</p>
+        </div>
+        <figcaption>Load 0011 (3), then shift left: 6. Shift right: back to 3. Keep shifting left and watch what happens after 12.</figcaption>
+      </figure>
+      <p>Shifting left one place doubles an unsigned number, as long as the top bit that falls off is 0. Shifting right halves it and drops the remainder.</p>
+      <div class="callout"><b>Takeaway:</b> four diagrams, one circuit, two select wires.</div>
+    </section>
+
+    <section id="real">
+      <h2><span class="n">08</span>The real chip, and a secret</h2>
+      <p>You can buy this circuit: the <b>74HC194</b> is a 4-bit bidirectional universal shift register. It has two select pins, four data inputs, four outputs, a clock, a serial input for each direction and an active-low clear that sets every output to 0 without waiting for the clock.</p>
+      <p>Shift registers also help test chips. A modern chip can hold millions of flip-flops, and checking each one from outside is not practical. In <b>test mode</b> they are linked into long shift registers called <b>scan chains</b>.</p>
+      <figure>
+        <svg viewBox="0 0 640 150" role="img" aria-label="Scan chain: a chip’s flip-flops are linked into one long shift register in test mode"><text x="70" y="66" font-size="14" text-anchor="middle" fill="var(--cyan)" font-family="Inter, sans-serif" font-weight="700">pattern in</text><rect x="150" y="38" width="44" height="44" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="172.0" y="67.92" font-size="22.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><rect x="214" y="38" width="44" height="44" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="236.0" y="67.92" font-size="22.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M196 60L202.0 60.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M211 60L202.0 65.0L202.0 55.0Z" style="fill:var(--muted)"/><rect x="278" y="38" width="44" height="44" rx="8" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><text x="300.0" y="67.92" font-size="22.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><path d="M260 60L266.0 60.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M275 60L266.0 65.0L266.0 55.0Z" style="fill:var(--muted)"/><rect x="342" y="38" width="44" height="44" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="364.0" y="67.92" font-size="22.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M324 60L330.0 60.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M339 60L330.0 65.0L330.0 55.0Z" style="fill:var(--muted)"/><rect x="406" y="38" width="44" height="44" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="428.0" y="67.92" font-size="22.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M388 60L394.0 60.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M403 60L394.0 65.0L394.0 55.0Z" style="fill:var(--muted)"/><rect x="470" y="38" width="44" height="44" rx="8" class="st-amber" stroke-width="2.5" style="fill:var(--tint)"/><text x="492.0" y="67.92" font-size="22.0" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M452 60L458.0 60.0" style="stroke:var(--muted)" stroke-width="2.5" fill="none"/><path d="M467 60L458.0 65.0L458.0 55.0Z" style="fill:var(--muted)"/><path d="M114 60L138.0 60.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M147 60L138.0 65.0L138.0 55.0Z" style="fill:var(--green)"/><path d="M517 60L541.0 60.0" style="stroke:var(--green)" stroke-width="2.5" fill="none"/><path d="M550 60L541.0 65.0L541.0 55.0Z" style="fill:var(--green)"/><text x="590" y="66" font-size="14" text-anchor="middle" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">result out</text><text x="330" y="130" font-size="15" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">test mode links the chip’s flip-flops into one long shift register</text></svg>
+        <figcaption>Shift a test pattern in, let the logic react, shift the result out and compare.</figcaption>
+      </figure>
+      <div class="callout exam"><b>Exam corner.</b> With D flip-flops, bit i of a universal shift register is <span class="mono">D<sub>i</sub> = S1'S0'·Q<sub>i</sub> + S1'S0·(left neighbour) + S1S0'·(right neighbour) + S1S0·P<sub>i</sub></span>, where P<sub>i</sub> is the parallel data input. An N-bit shift register needs N flip-flops, and as a SISO delay line it delays the data by N clock periods. Feed the last output back to the first input and it becomes a <b>ring counter</b> (N states); feed back the inverted output and it becomes a <b>Johnson counter</b> (2N states).</div>
+    </section>
+
+    <section id="glossary">
+      <h2><span class="n">09</span>Key terms</h2>
+      <dl>
+        <dt>Flip-flop (D)</dt><dd>A one-bit memory that copies its input on the clock edge.</dd>
+        <dt>Register</dt><dd>A group of flip-flops on one clock that stores a number.</dd>
+        <dt>Shift register</dt><dd>A register whose bits can move to the neighbouring box on each tick.</dd>
+        <dt>Serial</dt><dd>One bit at a time on one wire.</dd>
+        <dt>Parallel</dt><dd>All bits at once, each on its own wire.</dd>
+        <dt>SISO / SIPO / PISO / PIPO</dt><dd>Serial or parallel in, serial or parallel out.</dd>
+        <dt>Multiplexer (mux)</dt><dd>A switch: several inputs, one output, and select wires that choose.</dd>
+        <dt>LOAD</dt><dd>The control that makes a PISO register take its parallel inputs.</dd>
+        <dt>Universal shift register</dt><dd>A register that can hold, shift right, shift left or load.</dd>
+        <dt>SPI</dt><dd>A clocked serial link between chips, built around two shift registers.</dd>
+        <dt>Scan chain</dt><dd>A chip’s flip-flops linked into a shift register for testing.</dd>
+        <dt>Overflow</dt><dd>The result needs more bits than the register has.</dd>
+      </dl>
+    </section>
+
+    <section id="practice">
+      <h2><span class="n">10</span>Practice check</h2>
+      <div class="q"><p>1. An 8-bit SISO register runs at 100 MHz (10 ns per tick). How long to load 8 bits and read all of them out?</p>
+        <ol><li>80 ns</li><li>150 ns</li><li>160 ns</li></ol>
+        <details><summary>Show answer</summary><b>B, 150 ns.</b> 8 ticks to load + 7 to read = 15 ticks. C forgets that the first bit is already at the output.</details></div>
+      <div class="q"><p>2. A register holds 1101. Shift right twice: first a 0 comes in, then a 1. What is inside now?</p>
+        <ol><li>0110</li><li>0111</li><li>1011</li></ol>
+        <details><summary>Show answer</summary><b>C, 1011.</b> 1101 → 0110 → 1011. A stops one tick early.</details></div>
+      <div class="q"><p>3. A 4-bit register holds 1100 (12). Shift left once, a 0 comes in. What number does it hold?</p>
+        <ol><li>24</li><li>8</li><li>6</li></ol>
+        <details><summary>Show answer</summary><b>B, 8.</b> 24 needs five bits. The top 1 falls off and 1000 is left.</details></div>
+      <div class="q"><p>4. You want a universal shift register to behave like PIPO. What are S1 S0?</p>
+        <ol><li>00</li><li>01</li><li>10</li><li>11</li></ol>
+        <details><summary>Show answer</summary><b>D, 11.</b> Load all the inputs in one tick and read all the outputs.</details></div>
+      <div class="q"><p>Viva: Why doesn’t a bit run through every flip-flop in a single clock tick?</p>
+        <details><summary>Show answer</summary>The flip-flops are edge-triggered. All of them sample their inputs at the same edge, and a flip-flop’s output changes only a short time after that (its clock-to-Q delay). So each one captures its neighbour’s old value. In a real chip this also needs the clock to reach neighbouring flip-flops at nearly the same time, otherwise you get a hold violation.</details></div>
+      <div class="q"><p>Viva: Which types does SPI use, and why only one data wire per direction?</p>
+        <details><summary>Show answer</summary>The sender works as PISO and the receiver as SIPO, on a shared clock. One wire saves pins and board space; the cost is eight ticks per byte instead of one.</details></div>
+    </section>
+
+    <div class="next">
+      <div><small>Next · Episode 6</small><b>The logic gates inside every chip</b><span style="color:var(--muted)">Back to the course: AND, OR, NOT and the XOR we kept using.</span></div>
+      <a class="btn" href="https://www.youtube.com/@nucleux_zero">Subscribe for it</a>
+    </div>
+  </main>
+</div>
+
+<footer><div><span>© NucleuX Zero · Free notes, because knowledge should not have a price.</span><a href="https://www.youtube.com/@nucleux_zero">youtube.com/@nucleux_zero</a></div></footer>
+
+<script>
+(function () {
+  var q = [0,0,0,0], d = [0,0,1,1], Q = [], D = [], box = function (id, arr, tag) {
+    for (var i = 0; i < 4; i++) { var b = document.createElement(tag); b.className = "bit"; b.style.display = "inline-flex"; b.style.alignItems = "center"; b.style.justifyContent = "center"; document.getElementById(id).appendChild(b); arr.push(b); }
+  };
+  box("ud", D, "button"); box("uq", Q, "span");
+  function num() { return q[0]*8 + q[1]*4 + q[2]*2 + q[3]; }
+  function draw() {
+    for (var i = 0; i < 4; i++) { D[i].textContent = d[i]; Q[i].textContent = q[i]; Q[i].style.cursor = "default"; D[i].setAttribute("aria-label", "Data input " + (i + 1) + ", now " + d[i]); Q[i].style.borderColor = q[i] ? "var(--amber)" : ""; D[i].style.borderColor = d[i] ? "var(--amber)" : ""; }
+    document.getElementById("uv").textContent = num();
+  }
+  D.forEach(function (b, i) { b.type = "button"; b.addEventListener("click", function () { d[i] ^= 1; draw(); }); });
+  document.querySelectorAll("[data-s]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var s = +b.getAttribute("data-s"), o = num(), lost = 0, m;
+      if (s === 3) { q = d.slice(); m = "Loaded " + num() + " in one tick."; }
+      else if (s === 1) { q = [0, q[0], q[1], q[2]]; m = "Shift right: " + o + " → " + num() + "."; }
+      else if (s === 2) { lost = q[0]; q = [q[1], q[2], q[3], 0]; m = "Shift left: " + o + " → " + num() + "." + (lost ? " The top 1 fell off: " + (2 * o) + " needs five bits." : ""); }
+      else m = "Hold: every box copied itself.";
+      document.getElementById("um").textContent = m; draw();
+    });
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
