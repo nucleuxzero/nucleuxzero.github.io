@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logic Gates Explained: AND, OR, NOT, NAND, NOR, XOR, XNOR | Free Notes</title>
+<meta name="description" content="Logic gates explained with 3 questions instead of 7 truth tables: AND, OR, NOT, NAND, NOR, XOR and XNOR, with daily-life examples, a circuit to read and practice questions.">
+<link rel="canonical" href="https://nucleuxzero.github.io/digital-electronics/ep06-logic-gates-three-questions/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NucleuX Zero">
+<meta property="og:title" content="Logic Gates Explained: AND, OR, NOT, NAND, NOR, XOR, XNOR | Free Notes">
+<meta property="og:description" content="Logic gates explained with 3 questions instead of 7 truth tables: AND, OR, NOT, NAND, NOR, XOR and XNOR, with daily-life examples, a circuit to read and practice questions.">
+<meta property="og:url" content="https://nucleuxzero.github.io/digital-electronics/ep06-logic-gates-three-questions/">
+<meta property="og:image" content="https://nucleuxzero.github.io/assets/ep06-thumb.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="540">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Logic Gates Explained: AND, OR, NOT, NAND, NOR, XOR, XNOR | Free Notes">
+<meta name="twitter:description" content="Logic gates explained with 3 questions instead of 7 truth tables: AND, OR, NOT, NAND, NOR, XOR and XNOR, with daily-life examples, a circuit to read and practice questions.">
+<meta name="twitter:image" content="https://nucleuxzero.github.io/assets/ep06-thumb.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "Logic Gates: 7 Gates, Only 3 Questions",
+ "headline": "Logic Gates Explained: AND, OR, NOT, NAND, NOR, XOR, XNOR",
+ "description": "Logic gates explained with 3 questions instead of 7 truth tables: AND, OR, NOT, NAND, NOR, XOR and XNOR, with daily-life examples, a circuit to read and practice questions.",
+ "url": "https://nucleuxzero.github.io/digital-electronics/ep06-logic-gates-three-questions/",
+ "image": "https://nucleuxzero.github.io/assets/ep06-thumb.jpg",
+ "inLanguage": "en",
+ "learningResourceType": "Lecture notes",
+ "educationalLevel": "Beginner",
+ "isAccessibleForFree": true,
+ "teaches": [
+  "Logic gates",
+  "AND gate",
+  "OR gate",
+  "NOT gate",
+  "NAND gate",
+  "NOR gate",
+  "XOR gate",
+  "XNOR gate",
+  "Truth tables"
+ ],
+ "keywords": "logic gates, logic gates explained, truth table, and gate, or gate, nand gate, nor gate, xor gate, xnor gate, logic gates class 12",
+ "datePublished": "2026-12-24",
+ "dateModified": "2026-12-24",
+ "author": {
+  "@type": "Organization",
+  "name": "NucleuX Zero",
+  "url": "https://www.youtube.com/@nucleux_zero"
+ },
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Digital Electronics (Season 1)",
+  "url": "https://nucleuxzero.github.io/",
+  "provider": {
+   "@type": "Organization",
+   "name": "NucleuX Zero"
+  }
+ }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../../" aria-label="NucleuX Zero home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="5.5" fill="none" stroke="var(--cyan)" stroke-width="2"/><ellipse cx="16" cy="16" rx="13" ry="5.5" fill="none" stroke="var(--cyan)" stroke-width="2" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5.5" fill="none" stroke="var(--cyan)" stroke-width="2" transform="rotate(-60 16 16)"/><circle cx="16" cy="16" r="3.2" fill="var(--amber)"/></svg>
+      NucleuX Zero
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#course" aria-current="page">Digital Electronics</a>
+      <a href="#practice">Practice</a>
+      <a href="#glossary">Glossary</a>
+      <a href="../../#about">About</a>
+    </nav>
+    <a class="yt" href="https://www.youtube.com/@nucleux_zero">YouTube</a>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <aside class="rail" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#and-or">1 · AND and OR</a></li>
+      <li><a href="#xor">2 · XOR: the staircase</a></li>
+      <li><a href="#bubble">3 · The bubble</a></li>
+      <li><a href="#read">4 · Read a circuit</a></li>
+      <li><a href="#decide">5 · The input that decides</a></li>
+      <li><a href="#glossary">Key terms</a></li>
+      <li><a href="#practice">Practice check</a></li>
+    </ol>
+  </aside>
+
+  <main>
+    <div class="crumb">Digital Electronics · Season 1 · Episode 6</div>
+    <h1>Logic gates: seven gates, only three questions</h1>
+    <p class="lede">You flip a switch downstairs and the staircase light comes on. You flip the one upstairs and it goes off. There is a logic gate hiding in that wall. These notes find it, and show why you never need to memorise seven truth tables.</p>
+    <div class="meta">
+      <span class="chip">Video 8:39</span><span class="chip">Read 7 min</span><span class="chip">Beginner</span><span class="chip">Class 12 · ECE · viva</span>
+    </div>
+
+    <a class="video" href="https://www.youtube.com/@nucleux_zero">
+      <img src="../../assets/ep06-thumb.jpg" alt="Episode 6 thumbnail: Logic gates, 7 = 3 questions">
+      <div><span class="play">▶ Watch the episode</span><b>Logic Gates Explained: 7 Gates, Only 3 Questions</b><span>Animated, 8:39. On the channel from 10 January. Use these notes to revise.</span></div>
+    </a>
+
+    <div class="tldr">
+      <h2>In 30 seconds</h2>
+      <ul>
+        <li>AND asks <b>are all of them 1?</b> OR asks <b>is any of them 1?</b> XOR asks <b>are they different?</b></li>
+        <li>A small circle on the symbol means <b>flip the answer</b>. That turns them into NAND, NOR and XNOR. NOT is just the flip.</li>
+        <li>Read a circuit left to right, one question per gate, and look for the input that decides.</li>
+      </ul>
+    </div>
+
+    <section id="and-or">
+      <h2><span class="n">01</span>AND and OR: switches you already own</h2>
+      <p>A logic gate takes bits in and gives one bit out. Instead of learning each gate as a table, learn the <b>question</b> it asks about its inputs.</p>
+      <p>A washing machine starts only when the door is shut <b>and</b> you have pressed start. Write true as 1 and false as 0, and that is an <b>AND gate</b>. Its question: <b>are all of them 1?</b></p>
+      <p>A doorbell with a button at the front and one at the back rings if you press either. That is an <b>OR gate</b>: <b>is any of them 1?</b></p>
+      <figure>
+        <svg viewBox="0 0 640 220" role="img" aria-label="Two switches in series light the lamp only when both are closed, which is AND. Two switches in parallel light it when either is closed, which is OR."><path d="M30 160V60H70M130 60H160M220 60H270V93M270 127V160H30" style="stroke:var(--cyan)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><circle cx="70" cy="60" r="4" style="fill:var(--ink)"/><circle cx="130" cy="60" r="4" style="fill:var(--ink)"/><circle cx="160" cy="60" r="4" style="fill:var(--ink)"/><circle cx="220" cy="60" r="4" style="fill:var(--ink)"/><path d="M70 60H130M160 60H220" style="stroke:var(--green)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><circle cx="270" cy="110" r="17" class="st-amber" stroke-width="2.5" style="fill:var(--amber)"/><text x="100" y="44" font-size="15" text-anchor="middle" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">A</text><text x="190" y="44" font-size="15" text-anchor="middle" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">B</text><text x="150" y="200" font-size="16" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">in a row: AND</text><path d="M360 160V80H400M400 80V50H430M400 80V110H430M490 50H520V80M490 110H520V80H590V93M590 127V160H360" style="stroke:var(--cyan)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><circle cx="430" cy="50" r="4" style="fill:var(--ink)"/><circle cx="490" cy="50" r="4" style="fill:var(--ink)"/><circle cx="430" cy="110" r="4" style="fill:var(--ink)"/><circle cx="490" cy="110" r="4" style="fill:var(--ink)"/><path d="M430 50H490" style="stroke:var(--green)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M430 110L482 86" style="stroke:var(--muted)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><circle cx="590" cy="110" r="17" class="st-amber" stroke-width="2.5" style="fill:var(--amber)"/><text x="460" y="34" font-size="15" text-anchor="middle" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">A</text><text x="460" y="136" font-size="15" text-anchor="middle" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">B</text><text x="475" y="200" font-size="16" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">side by side: OR</text></svg>
+        <figcaption>In a row, the current needs both switches. Side by side, it needs any one of them.</figcaption>
+      </figure>
+      <p><b>Watch the word “or”.</b> “Tea or coffee?” usually means pick one. In logic, OR means <i>at least one</i>, so <span class="mono">1 OR 1 = 1</span>. Press both bell buttons and it still rings.</p>
+      <div class="callout"><b>Takeaway:</b> in a row is AND, side by side is OR.</div>
+    </section>
+
+    <section id="xor">
+      <h2><span class="n">02</span>XOR: the gate in your staircase</h2>
+      <p>A staircase light has two switches. Flipping either one must <i>always</i> change the light. Test the gates we have:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Gate tried</th><th>What goes wrong</th></tr></thead>
+        <tbody><tr><td><b>AND</b></td><td>With one switch at 0, the other does nothing. The light is stuck off.</td></tr><tr><td><b>OR</b></td><td>With one switch at 1, the other does nothing. The light is stuck on.</td></tr></tbody>
+      </table></div>
+      <p>So build the table from the rule. Both down: off. Flip one: on. Flip the other too: it has to change again, so off.</p>
+      <figure>
+        <svg viewBox="0 0 640 230" role="img" aria-label="Staircase: a switch downstairs and a switch upstairs both feed an XOR gate that drives the light"><path d="M40 200H170V175H240V150H310V125H380V100H600" style="stroke:var(--muted)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><rect x="60" y="120" width="34" height="54" rx="6" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><rect x="70" y="126" width="14" height="20" rx="3" style="fill:var(--amber)"/><rect x="560" y="22" width="34" height="54" rx="6" class="st-cyan" stroke-width="2.5" style="fill:var(--tint)"/><rect x="570" y="50" width="14" height="20" rx="3" style="fill:var(--muted)"/><g transform="translate(330 60) scale(0.8)"><path d="M-90 -20H-40" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-90 20H-40" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M48 0H92" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-52 -42Q6 -42 48 0Q6 42 -52 42Q-30 0 -52 -42Z" class="st-green" stroke-width="3" stroke-linejoin="round" style="fill:var(--tint)"/><path d="M-64 -42Q-42 0 -64 42" class="st-green" stroke-width="3" fill="none"/></g><path d="M94 140H180V76H262" style="stroke:var(--amber)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M577 22V8H200V44H262" style="stroke:var(--muted)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M402 60H440" style="stroke:var(--amber)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><circle cx="458" cy="60" r="17" class="st-amber" stroke-width="2.5" style="fill:var(--amber)"/><text x="77" y="112" font-size="14" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">up</text><text x="620" y="56" font-size="14" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">down</text></svg>
+        <figcaption>One switch up, one down: they are different, so the light is on. Flip either one and they match, so it goes off.</figcaption>
+      </figure>
+      <div class="tbl"><table>
+        <thead><tr><th>A</th><th>B</th><th>Light</th></tr></thead>
+        <tbody><tr><td>0</td><td class=mono>0</td><td class=mono>0</td></tr><tr><td>1</td><td class=mono>0</td><td class=mono>1</td></tr><tr><td>0</td><td class=mono>1</td><td class=mono>1</td></tr><tr><td>1</td><td class=mono>1</td><td class=mono>0</td></tr></tbody>
+      </table></div>
+      <p>The light is on when the switches are <b>different</b>. That is <b>XOR</b>, exclusive OR.</p>
+      <p>If the two wires between the switches are swapped, the light comes on when the switches <i>match</i>. Flipping either one still works, so you would never notice, but the gate is now <b>XNOR</b>.</p>
+      <div class="callout"><b>Takeaway:</b> XOR asks: are they different?</div>
+    </section>
+
+    <section id="bubble">
+      <h2><span class="n">03</span>One bubble makes the other four</h2>
+      <p>Close a fridge door and the light goes off: door closed is 1, light is 0. The output is always the opposite of the input. That is a <b>NOT gate</b>, also called an inverter.</p>
+      <p>Look at the small circle at the tip of its symbol. That bubble means <b>flip</b>, and it works on any gate:</p>
+      <figure>
+        <svg viewBox="0 0 660 190" role="img" aria-label="AND plus a bubble is NAND, OR plus a bubble is NOR, XOR plus a bubble is XNOR"><g transform="translate(120 80) scale(1)"><path d="M-90 -20H-46" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-90 20H-46" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M57 0H92" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-46 -42H0A42 42 0 0 1 0 42H-46Z" class="st-cyan" stroke-width="3" stroke-linejoin="round" style="fill:var(--tint)"/><circle cx="50" cy="0" r="7" class="st-red" stroke-width="3" style="fill:var(--tint)"/></g><g transform="translate(330 80) scale(1)"><path d="M-90 -20H-40" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-90 20H-40" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M63 0H92" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-52 -42Q6 -42 48 0Q6 42 -52 42Q-30 0 -52 -42Z" class="st-amber" stroke-width="3" stroke-linejoin="round" style="fill:var(--tint)"/><circle cx="56" cy="0" r="7" class="st-red" stroke-width="3" style="fill:var(--tint)"/></g><g transform="translate(540 80) scale(1)"><path d="M-90 -20H-40" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-90 20H-40" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M63 0H92" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-52 -42Q6 -42 48 0Q6 42 -52 42Q-30 0 -52 -42Z" class="st-green" stroke-width="3" stroke-linejoin="round" style="fill:var(--tint)"/><path d="M-64 -42Q-42 0 -64 42" class="st-green" stroke-width="3" fill="none"/><circle cx="56" cy="0" r="7" class="st-red" stroke-width="3" style="fill:var(--tint)"/></g><text x="120" y="160" font-size="16" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">NAND</text><text x="330" y="160" font-size="16" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">NOR</text><text x="540" y="160" font-size="16" text-anchor="middle" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">XNOR</text><text x="330" y="184" font-size="13" text-anchor="middle" fill="var(--red)" font-family="Inter, sans-serif" font-weight="700">the red circle means: flip the answer</text></svg>
+        <figcaption>The body tells you the question. The bubble tells you to flip the answer.</figcaption>
+      </figure>
+      <div class="tbl"><table>
+        <thead><tr><th>Gate</th><th>Ask</th><th>Then</th><th>Everyday example</th></tr></thead>
+        <tbody><tr><td><b>AND</b></td><td>all 1?</td><td></td><td>washing machine starts</td></tr><tr><td><b>NAND</b></td><td>all 1?</td><td>flip</td><td>seatbelt light: off only when both belts are on</td></tr><tr><td><b>OR</b></td><td>any 1?</td><td></td><td>doorbell with two buttons</td></tr><tr><td><b>NOR</b></td><td>any 1?</td><td>flip</td><td>lift moves only when no door is open</td></tr><tr><td><b>XOR</b></td><td>different?</td><td></td><td>staircase light</td></tr><tr><td><b>XNOR</b></td><td>different?</td><td>flip</td><td>two password bits match</td></tr><tr><td><b>NOT</b></td><td></td><td>flip</td><td>fridge light</td></tr></tbody>
+      </table></div>
+      <h3>Try it: ask, then flip</h3>
+      <figure>
+        <div class="bytebox">
+          <p style="margin:0;display:flex;gap:8px;flex-wrap:wrap;" id="gs"></p>
+          <p style="color:var(--muted);font-size:15px;margin:10px 0 0">Inputs (tap to change)</p>
+          <div class="bits" id="gi"></div>
+          <p style="margin:10px 0 0" id="gt" aria-live="polite"></p>
+          <div class="readout" id="go">0</div>
+        </div>
+        <figcaption>Pick a gate, tap the inputs and read the two steps. Try NOR with 0 and 0.</figcaption>
+      </figure>
+      <div class="callout"><b>Takeaway:</b> three questions, with or without a flip, is six gates. NOT makes seven.</div>
+    </section>
+
+    <section id="read">
+      <h2><span class="n">04</span>Read a circuit like a sentence</h2>
+      <p>Your car beeps when the engine is on and the belt is not fastened. Read it again slowly and the circuit is already there:</p>
+      <figure>
+        <svg viewBox="0 0 640 170" role="img" aria-label="A belt alarm: engine on goes straight into an AND gate, belt fastened goes through a NOT gate first"><text x="20" y="56" font-size="15" text-anchor="start" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">engine on</text><text x="20" y="121" font-size="15" text-anchor="start" fill="var(--ink)" font-family="Inter, sans-serif" font-weight="700">belt fastened</text><path d="M110 50H330V65H380" style="stroke:var(--muted)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><g transform="translate(230 115) scale(0.75)"><path d="M-90 0H-38" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M51 0H92" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-38 -38L36 0L-38 38Z" class="st-cyan" stroke-width="3" stroke-linejoin="round" style="fill:var(--tint)"/><circle cx="44" cy="0" r="7" class="st-red" stroke-width="3" style="fill:var(--tint)"/></g><path d="M130 115H163M299 115H330V105H380" style="stroke:var(--muted)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><g transform="translate(470 85) scale(1)"><path d="M-90 -20H-46" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-90 20H-46" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M42 0H92" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-46 -42H0A42 42 0 0 1 0 42H-46Z" class="st-cyan" stroke-width="3" stroke-linejoin="round" style="fill:var(--tint)"/></g><text x="575" y="91" font-size="15" text-anchor="start" fill="var(--amber)" font-family="Inter, sans-serif" font-weight="700">beep</text></svg>
+        <figcaption>“Engine on AND belt NOT fastened” is already the circuit.</figcaption>
+      </figure>
+      <p>Now the other direction, from drawing to answer. This one is <span class="mono">Y = A·B + C'</span>:</p>
+      <figure>
+        <svg viewBox="0 0 660 270" role="img" aria-label="Circuit for Y = A·B + C-complement with A=1, B=0, C=0. The AND gives 0, the NOT gives 1, the OR gives 1."><g transform="translate(200 70) scale(1)"><path d="M-90 -20H-46" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-90 20H-46" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M42 0H92" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-46 -42H0A42 42 0 0 1 0 42H-46Z" class="st-cyan" stroke-width="3" stroke-linejoin="round" style="fill:var(--tint)"/></g><text x="96" y="56" font-size="17" text-anchor="middle" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><text x="96" y="96" font-size="17" text-anchor="middle" fill="var(--cyan)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><g transform="translate(200 205) scale(1)"><path d="M-90 0H-38" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M51 0H92" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-38 -38L36 0L-38 38Z" class="st-cyan" stroke-width="3" stroke-linejoin="round" style="fill:var(--tint)"/><circle cx="44" cy="0" r="7" class="st-red" stroke-width="3" style="fill:var(--tint)"/></g><text x="96" y="211" font-size="17" text-anchor="middle" fill="var(--cyan)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><g transform="translate(470 135) scale(1)"><path d="M-90 -20H-40" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-90 20H-40" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M48 0H92" style="stroke:var(--muted)" stroke-width="2.5"/><path d="M-52 -42Q6 -42 48 0Q6 42 -52 42Q-30 0 -52 -42Z" class="st-amber" stroke-width="3" stroke-linejoin="round" style="fill:var(--tint)"/></g><text x="576" y="141" font-size="17" text-anchor="middle" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><path d="M292 70H340V115H380" style="stroke:var(--muted)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M292 205H340V155H380" style="stroke:var(--muted)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><text x="352" y="60" font-size="16" text-anchor="middle" fill="var(--cyan)" font-family="JetBrains Mono, monospace" font-weight="700">0</text><text x="352" y="225" font-size="16" text-anchor="middle" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-weight="700">1</text><text x="64" y="56" font-size="15" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">A</text><text x="64" y="96" font-size="15" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">B</text><text x="64" y="211" font-size="15" text-anchor="middle" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">C</text><text x="604" y="141" font-size="15" text-anchor="start" fill="var(--muted)" font-family="Inter, sans-serif" font-weight="700">= Y</text></svg>
+        <figcaption>A = 1, B = 0, C = 0. Go left to right and ask one question per gate.</figcaption>
+      </figure>
+      <ol><li>AND: are 1 and 0 all 1? No, so <span class="mono">0</span>.</li><li>NOT: flip 0, so <span class="mono">1</span>.</li><li>OR: is any of 0 and 1 a 1? Yes, so <span class="mono">Y = 1</span>.</li></ol>
+      <div class="callout"><b>Takeaway:</b> left to right, one question per gate.</div>
+    </section>
+
+    <section id="decide">
+      <h2><span class="n">05</span>The shortcut: the input that decides</h2>
+      <p>A NAND gate has one input at 0 and the other is hidden. You can still tell the output. One 0 means they are not all 1, so the answer is no, and the bubble flips it to <b>1</b>.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Gate</th><th>Input that decides</th><th>Output</th></tr></thead>
+        <tbody><tr><td><b>AND</b></td><td class=mono>a single 0</td><td class=mono>0</td></tr><tr><td><b>NAND</b></td><td class=mono>a single 0</td><td class=mono>1</td></tr><tr><td><b>OR</b></td><td class=mono>a single 1</td><td class=mono>1</td></tr><tr><td><b>NOR</b></td><td class=mono>a single 1</td><td class=mono>0</td></tr><tr><td><b>XOR, XNOR</b></td><td class=mono>none</td><td class=mono>must see every input</td></tr></tbody>
+      </table></div>
+      <p>XOR has no such input. Every input matters every time, which is exactly why it can run a staircase from both ends.</p>
+      <p><b>More than two inputs.</b> With three or more inputs, XOR asks: <b>is the number of 1s odd?</b> A corridor light with three switches on a 3-input XOR is on when one or all three are up.</p>
+      <div class="callout exam"><b>Exam corner.</b> The deciding input is called the <b>controlling value</b>: 0 for AND and NAND, 1 for OR and NOR. The expressions to know: <span class="mono">NAND = (A·B)'</span>, <span class="mono">NOR = (A + B)'</span>, <span class="mono">XOR = A·B' + A'·B</span>, <span class="mono">XNOR = A·B + A'·B'</span>. De Morgan's theorem says <span class="mono">(A·B)' = A' + B'</span> and <span class="mono">(A + B)' = A'·B'</span>, so a NAND gate is the same as an OR gate with bubbles on its inputs. An n-input gate has 2ⁿ rows in its truth table.</div>
+    </section>
+
+    <section id="glossary">
+      <h2><span class="n">06</span>Key terms</h2>
+      <dl>
+        <dt>Logic gate</dt><dd>A circuit that takes bits in and gives one bit out by a fixed rule.</dd>
+        <dt>Truth table</dt><dd>Every input combination with its output.</dd>
+        <dt>AND</dt><dd>1 when all inputs are 1.</dd>
+        <dt>OR</dt><dd>1 when at least one input is 1.</dd>
+        <dt>NOT (inverter)</dt><dd>The opposite of its input.</dd>
+        <dt>NAND</dt><dd>AND, then flipped. 0 only when all inputs are 1.</dd>
+        <dt>NOR</dt><dd>OR, then flipped. 1 only when all inputs are 0.</dd>
+        <dt>XOR</dt><dd>1 when two inputs are different; with more inputs, 1 when the number of 1s is odd.</dd>
+        <dt>XNOR</dt><dd>XOR, then flipped. 1 when two inputs match.</dd>
+        <dt>Bubble</dt><dd>The small circle on a symbol. It means invert.</dd>
+        <dt>Controlling value</dt><dd>The input value that fixes a gate’s output by itself.</dd>
+      </dl>
+    </section>
+
+    <section id="practice">
+      <h2><span class="n">07</span>Practice check</h2>
+      <div class="q"><p>1. A NOR gate gets 1 and 0. What comes out?</p>
+        <ol><li>0</li><li>1</li><li>You can’t tell</li></ol>
+        <details><summary>Show answer</summary><b>A, 0.</b> Is any of them 1? Yes. Flip it: 0. B forgets the bubble.</details></div>
+      <div class="q"><p>2. A gate gives 0 only when both inputs are 1. Every other time it gives 1. Which gate is it?</p>
+        <ol><li>OR</li><li>NOR</li><li>NAND</li><li>XOR</li></ol>
+        <details><summary>Show answer</summary><b>C, NAND.</b> Flip the output column and it is 1 only when both inputs are 1. That is AND, so the gate is AND with a bubble.</details></div>
+      <div class="q"><p>3. A corridor has three switches and one light, built with a 3-input XOR. All three are up. Is the light on?</p>
+        <ol><li>On</li><li>Off, because they are all the same</li></ol>
+        <details><summary>Show answer</summary><b>A, on.</b> Three 1s is an odd number. Flip them one at a time to check: on, off, on.</details></div>
+      <div class="q"><p>4. For Y = A·B + C', find Y when A = 0, B = 1, C = 1.</p>
+        <ol><li>0</li><li>1</li></ol>
+        <details><summary>Show answer</summary><b>A, 0.</b> AND: not all 1, so 0. NOT: flip 1, so 0. OR: no 1 anywhere, so 0.</details></div>
+      <div class="q"><p>Viva: What is the difference between OR and XOR?</p>
+        <details><summary>Show answer</summary>They differ in one row. OR gives 1 when at least one input is 1, so 1 and 1 gives 1. XOR gives 1 only when the two inputs are different, so 1 and 1 gives 0.</details></div>
+      <div class="q"><p>Viva: Can you turn a NAND gate into a NOT gate?</p>
+        <details><summary>Show answer</summary>Yes. Connect both inputs together. Then “are all of them 1?” just asks about the one signal, and the bubble flips it: 0 gives 1, 1 gives 0. Tying one input to 1 works too.</details></div>
+    </section>
+
+    <div class="next">
+      <div><small>Next · Episode 7</small><b>One gate can build everything</b><span style="color:var(--muted)">A big enough box of one single gate can make a whole processor. Which one would you pick?</span></div>
+      <a class="btn" href="https://www.youtube.com/@nucleux_zero">Subscribe for it</a>
+    </div>
+  </main>
+</div>
+
+<footer><div><span>© NucleuX Zero · Free notes, because knowledge should not have a price.</span><a href="https://www.youtube.com/@nucleux_zero">youtube.com/@nucleux_zero</a></div></footer>
+
+<script>
+(function () {
+  var N = ["AND","NAND","OR","NOR","XOR","XNOR","NOT"], g = 0, v = [1, 0], B = [], I = [];
+  var gs = document.getElementById("gs"), gi = document.getElementById("gi");
+  N.forEach(function (n, k) { var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = n; b.addEventListener("click", function () { g = k; draw(); }); gs.appendChild(b); B.push(b); });
+  [0, 1].forEach(function (k) { var b = document.createElement("button"); b.type = "button"; b.className = "bit"; b.addEventListener("click", function () { v[k] ^= 1; draw(); }); gi.appendChild(b); I.push(b); });
+  function draw() {
+    var n = N[g], flip = /^N/.test(n) || n === "XNOR", q, a;
+    if (n === "NOT") { a = v[0]; q = "The input is " + a + "."; }
+    else if (/AND/.test(n)) { a = v[0] & v[1]; q = "Are all of them 1? " + (a ? "Yes, 1." : "No, 0."); }
+    else if (/^X/.test(n)) { a = v[0] ^ v[1]; q = "Are they different? " + (a ? "Yes, 1." : "No, 0."); }
+    else { a = v[0] | v[1]; q = "Is any of them 1? " + (a ? "Yes, 1." : "No, 0."); }
+    var o = flip ? 1 - a : a;
+    B.forEach(function (b, k) { b.style.opacity = k === g ? 1 : .5; b.setAttribute("aria-pressed", k === g); });
+    I.forEach(function (b, k) { b.textContent = v[k]; b.style.borderColor = v[k] ? "var(--amber)" : ""; b.setAttribute("aria-label", "Input " + "AB"[k] + ", now " + v[k]); });
+    I[1].style.display = n === "NOT" ? "none" : "";
+    document.getElementById("gt").textContent = q + (flip ? " Flip it: " + o + "." : " No bubble, so no flip.");
+    document.getElementById("go").textContent = o;
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
